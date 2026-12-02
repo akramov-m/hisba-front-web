@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import IconCircleX from '~/components/icons/IconCircleX.vue'
-import DashboardPanels from '~/features/dashboard/DashboardPanels.vue'
 import DashboardPromotionRanking from '~/features/dashboard/DashboardPromotionRanking.vue'
 import DashboardStats from '~/features/dashboard/DashboardStats.vue'
 import { useSiteQuery } from '~/rest/query/site/site.query'
@@ -25,6 +24,5 @@ useHead({ title: () => t('dashboard.title') })
     />
     <DashboardStats :overview="overview.data.value ?? null" :loading="overview.isPending.value" />
     <DashboardPromotionRanking :ranking="overview.data.value?.promotionRanking ?? []" :loading="overview.isPending.value" />
-    <DashboardPanels />
   </div>
 </template>

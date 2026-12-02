@@ -63,19 +63,8 @@
       "products": "{onSale} / {priced} товаров",
       "empty": "Данных об акциях пока нет"
     },
-    "panels": {
-      "priceTrend": "Динамика цен",
-      "priceTrendHint": "Изменение средней цены во времени",
-      "marketplaceShare": "Доля маркетплейсов",
-      "marketplaceShareHint": "По количеству товаров",
-      "latestChanges": "Последние изменения цен",
-      "latestChangesHint": "Товары с наибольшим изменением",
-      "topBrands": "Топ брендов",
-      "topBrandsHint": "По количеству товаров"
-    },
     "empty": {
-      "title": "Данных пока нет",
-      "description": "После подключения бэкенда здесь появится график"
+      "title": "Данных пока нет"
     }
   },
   "comingSoon": {
@@ -145,10 +134,7 @@
     "loadDashboardError": "Не удалось загрузить данные",
     "tabs": {
       "overview": "Обзор",
-      "products": "Товары",
       "promotions": "Акции",
-      "priceChanges": "Изменения цен",
-      "categories": "Категории",
       "brands": "Бренды"
     },
     "stats": {
@@ -175,6 +161,62 @@
       "discount": "Средняя скидка, %",
       "empty": "В этом периоде акций не было",
       "emptyHint": "Попробуйте выбрать другой период"
+    },
+    "promotions": {
+      "title": "Акции",
+      "description": "Акции этого маркетплейса за выбранный период",
+      "periodRange": "{from} – {to}",
+      "empty": "За этот период акций не было",
+      "emptyHint": "Попробуйте выбрать другой период",
+      "filters": {
+        "status": "Статус",
+        "brand": "Бренд",
+        "allBrands": "Все бренды"
+      },
+      "status": {
+        "all": "Все статусы",
+        "active": "Активна",
+        "ended": "Завершена"
+      },
+      "columns": {
+        "product": "Товар",
+        "price": "Цена",
+        "discount": "Скидка",
+        "status": "Статус",
+        "actions": "Действия"
+      }
+    },
+    "brands": {
+      "title": "Бренды",
+      "description": "Нажмите на бренд, чтобы открыть его акции",
+      "count": "{count} брендов",
+      "unnamed": "Бренд без названия",
+      "searchPlaceholder": "Поиск по названию бренда",
+      "sortLabel": "Сортировка",
+      "openPromotions": "Смотреть акции {name}",
+      "added": "{count} новых",
+      "onSaleShort": "В акции: {count} ({share})",
+      "loadError": "Не удалось загрузить бренды",
+      "empty": "На этом маркетплейсе нет брендов",
+      "emptyHint": "Бренды появятся здесь, когда начнётся отслеживание товаров",
+      "noResults": "Бренд не найден",
+      "noResultsHint": "Попробуйте другое название",
+      "sort": {
+        "products": "Больше товаров",
+        "onSale": "Больше в акции",
+        "discount": "Большая скидка",
+        "priceChanges": "Больше изменений цен",
+        "promotions": "Больше новых акций"
+      },
+      "columns": {
+        "brand": "Бренд",
+        "products": "Товары",
+        "onSale": "В акции",
+        "discount": "Ср. скидка",
+        "priceChanges": "Изм. цен",
+        "promotions": "Новые акции",
+        "outOfStock": "Нет в наличии"
+      }
     }
   },
   "validation": {

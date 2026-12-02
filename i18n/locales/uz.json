@@ -63,19 +63,8 @@
       "products": "{onSale} / {priced} mahsulot",
       "empty": "Aksiyalar haqida ma'lumot hali kelmagan"
     },
-    "panels": {
-      "priceTrend": "Narx dinamikasi",
-      "priceTrendHint": "O'rtacha narxning vaqt bo'yicha o'zgarishi",
-      "marketplaceShare": "Marketplace'lar ulushi",
-      "marketplaceShareHint": "Mahsulotlar soni bo'yicha",
-      "latestChanges": "So'nggi narx o'zgarishlari",
-      "latestChangesHint": "Eng ko'p o'zgargan mahsulotlar",
-      "topBrands": "Top brendlar",
-      "topBrandsHint": "Mahsulotlar soni bo'yicha"
-    },
     "empty": {
-      "title": "Ma'lumot hali yo'q",
-      "description": "Backend ulangach bu yerda diagramma ko'rinadi"
+      "title": "Ma'lumot hali yo'q"
     }
   },
   "comingSoon": {
@@ -145,10 +134,7 @@
     "loadDashboardError": "Ma'lumotlarni yuklab bo'lmadi",
     "tabs": {
       "overview": "Umumiy",
-      "products": "Mahsulotlar",
       "promotions": "Aksiyalar",
-      "priceChanges": "Narx o'zgarishlari",
-      "categories": "Kategoriyalar",
       "brands": "Brendlar"
     },
     "stats": {
@@ -175,6 +161,62 @@
       "discount": "O'rtacha chegirma, %",
       "empty": "Bu davrda aksiyalar bo'lmagan",
       "emptyHint": "Boshqa davrni tanlab ko'ring"
+    },
+    "promotions": {
+      "title": "Aksiyalar",
+      "description": "Tanlangan davrda shu marketplace'da bo'lgan aksiyalar",
+      "periodRange": "{from} – {to}",
+      "empty": "Bu davrda aksiyalar bo'lmagan",
+      "emptyHint": "Boshqa davrni tanlab ko'ring",
+      "filters": {
+        "status": "Holat",
+        "brand": "Brend",
+        "allBrands": "Barcha brendlar"
+      },
+      "status": {
+        "all": "Barcha holatlar",
+        "active": "Faol",
+        "ended": "Tugagan"
+      },
+      "columns": {
+        "product": "Mahsulot",
+        "price": "Narx",
+        "discount": "Chegirma",
+        "status": "Holat",
+        "actions": "Amallar"
+      }
+    },
+    "brands": {
+      "title": "Brendlar",
+      "description": "Brendni bosing — uning aksiyalari ochiladi",
+      "count": "{count} ta brend",
+      "unnamed": "Nomsiz brend",
+      "searchPlaceholder": "Brend nomi bo'yicha qidirish",
+      "sortLabel": "Saralash",
+      "openPromotions": "{name} aksiyalarini ko'rish",
+      "added": "{count} yangi",
+      "onSaleShort": "Aksiyada: {count} ({share})",
+      "loadError": "Brendlarni yuklab bo'lmadi",
+      "empty": "Bu marketplace'da brendlar yo'q",
+      "emptyHint": "Mahsulotlar kuzatila boshlansa, brendlar shu yerda ko'rinadi",
+      "noResults": "Brend topilmadi",
+      "noResultsHint": "Boshqa nom bilan qidirib ko'ring",
+      "sort": {
+        "products": "Ko'p mahsulotli",
+        "onSale": "Ko'p aksiyadagi",
+        "discount": "Katta chegirma",
+        "priceChanges": "Ko'p narx o'zgarishi",
+        "promotions": "Ko'p yangi aksiya"
+      },
+      "columns": {
+        "brand": "Brend",
+        "products": "Mahsulotlar",
+        "onSale": "Aksiyada",
+        "discount": "O'rt. chegirma",
+        "priceChanges": "Narx o'zgarishi",
+        "promotions": "Yangi aksiya",
+        "outOfStock": "Mavjud emas"
+      }
     }
   },
   "validation": {

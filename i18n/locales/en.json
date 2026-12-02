@@ -63,19 +63,8 @@
       "products": "{onSale} / {priced} products",
       "empty": "No promotion data yet"
     },
-    "panels": {
-      "priceTrend": "Price trend",
-      "priceTrendHint": "Average price over time",
-      "marketplaceShare": "Marketplace share",
-      "marketplaceShareHint": "By number of products",
-      "latestChanges": "Latest price changes",
-      "latestChangesHint": "Products with the biggest change",
-      "topBrands": "Top brands",
-      "topBrandsHint": "By number of products"
-    },
     "empty": {
-      "title": "No data yet",
-      "description": "A chart will appear here once the backend is connected"
+      "title": "No data yet"
     }
   },
   "comingSoon": {
@@ -145,10 +134,7 @@
     "loadDashboardError": "Could not load data",
     "tabs": {
       "overview": "Overview",
-      "products": "Products",
       "promotions": "Promotions",
-      "priceChanges": "Price changes",
-      "categories": "Categories",
       "brands": "Brands"
     },
     "stats": {
@@ -175,6 +161,62 @@
       "discount": "Average discount, %",
       "empty": "No promotions in this period",
       "emptyHint": "Try another period"
+    },
+    "promotions": {
+      "title": "Promotions",
+      "description": "Promotions on this marketplace in the selected period",
+      "periodRange": "{from} – {to}",
+      "empty": "No promotions in this period",
+      "emptyHint": "Try another period",
+      "filters": {
+        "status": "Status",
+        "brand": "Brand",
+        "allBrands": "All brands"
+      },
+      "status": {
+        "all": "All statuses",
+        "active": "Active",
+        "ended": "Ended"
+      },
+      "columns": {
+        "product": "Product",
+        "price": "Price",
+        "discount": "Discount",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    },
+    "brands": {
+      "title": "Brands",
+      "description": "Click a brand to open its promotions",
+      "count": "{count} brands",
+      "unnamed": "Unnamed brand",
+      "searchPlaceholder": "Search by brand name",
+      "sortLabel": "Sort",
+      "openPromotions": "View {name} promotions",
+      "added": "{count} new",
+      "onSaleShort": "On sale: {count} ({share})",
+      "loadError": "Could not load brands",
+      "empty": "No brands on this marketplace",
+      "emptyHint": "Brands appear here once products are tracked",
+      "noResults": "No brand found",
+      "noResultsHint": "Try another name",
+      "sort": {
+        "products": "Most products",
+        "onSale": "Most on sale",
+        "discount": "Biggest discount",
+        "priceChanges": "Most price changes",
+        "promotions": "Most new promotions"
+      },
+      "columns": {
+        "brand": "Brand",
+        "products": "Products",
+        "onSale": "On sale",
+        "discount": "Avg. discount",
+        "priceChanges": "Price changes",
+        "promotions": "New promotions",
+        "outOfStock": "Out of stock"
+      }
     }
   },
   "validation": {

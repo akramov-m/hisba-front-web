@@ -1,5 +1,5 @@
-import type { IconComponent } from '~/types/common'
-import type { DateRange, SiteDashboard, SitePromotionDay } from '~/types/site'
+import type { Promotion, PromotionStatus } from '~/types/promotion'
+import type { DateRange, SiteBrandStats, SiteDashboard, SitePromotionDay } from '~/types/site'
 
 export interface MarketplaceHeaderProps {
   name: string
@@ -8,12 +8,11 @@ export interface MarketplaceHeaderProps {
 
 export type MarketplacePeriod = 7 | 30 | 90
 
-export type MarketplaceTab = 'overview' | 'products' | 'promotions' | 'priceChanges' | 'categories' | 'brands'
+export type MarketplaceTab = 'overview' | 'promotions' | 'brands'
 
 export interface MarketplaceTabDefinition {
   value: MarketplaceTab
   labelKey: string
-  icon: IconComponent
 }
 
 export interface MarketplaceOverviewProps {
@@ -32,3 +31,65 @@ export interface MarketplacePromotionChartProps {
 }
 
 export type MarketplaceStatTone = 'success' | 'error' | 'neutral'
+
+export type MarketplacePromotionStatusFilter = 'all' | PromotionStatus
+
+export interface MarketplacePromotionStatusOption {
+  value: MarketplacePromotionStatusFilter
+  labelKey: string
+}
+
+export interface MarketplacePromotionStatusStyle {
+  labelKey: string
+  color: 'success' | 'neutral'
+}
+
+export interface MarketplaceBrandOption {
+  value: string
+  label: string
+}
+
+export interface MarketplacePromotionsProps {
+  siteId: string
+  range: DateRange
+}
+
+export interface MarketplacePromotionsToolbarProps {
+  brandOptions: MarketplaceBrandOption[]
+}
+
+export interface MarketplacePromotionsTableProps {
+  promotions: Promotion[]
+  loading: boolean
+  dimmed: boolean
+  filtered: boolean
+  errorMessage: string | null
+}
+
+export type MarketplaceBrandSort = 'products' | 'onSale' | 'discount' | 'priceChanges' | 'promotions'
+
+export interface MarketplaceBrandSortOption {
+  value: MarketplaceBrandSort
+  labelKey: string
+}
+
+export interface MarketplaceBrandsProps {
+  siteId: string
+  range: DateRange
+}
+
+export interface MarketplaceBrandsEmits {
+  openBrand: [brandId: string]
+}
+
+export interface MarketplaceBrandsTableProps {
+  brands: SiteBrandStats[]
+  loading: boolean
+  dimmed: boolean
+  filtered: boolean
+  errorMessage: string | null
+}
+
+export interface MarketplaceBrandsTableEmits {
+  select: [brandId: string]
+}

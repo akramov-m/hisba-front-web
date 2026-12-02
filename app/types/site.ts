@@ -1,3 +1,5 @@
+import type { PromotionSort, PromotionStatus } from '~/types/promotion'
+
 export interface Site {
   id: string
   name: string | null
@@ -76,4 +78,40 @@ export interface SitesOverview {
   brands: number | null
   priceChanges: SitesOverviewPriceChanges | null
   promotionRanking: SitePromotionRank[] | null
+}
+
+export interface SiteBrand {
+  id: string
+  name: string | null
+  imageUrl: string | null
+}
+
+export interface SiteBrandStats {
+  brand: SiteBrand
+  products: SiteCountWithAdded | null
+  onSale: SiteCountWithShare | null
+  averageDiscountPercent: number | null
+  priceChanges: SitePriceChanges | null
+  promotionsStarted: number | null
+  outOfStock: SiteCountWithShare | null
+}
+
+export interface SiteBrandStatsResponse {
+  siteId: string
+  from: string
+  to: string
+  zone: string
+  brands: SiteBrandStats[] | null
+}
+
+export interface SitePromotionListParams {
+  from: string
+  to: string
+  status?: PromotionStatus
+  brandId?: string
+  q?: string
+  minDiscount?: number
+  sort: PromotionSort
+  page: number
+  size: number
 }

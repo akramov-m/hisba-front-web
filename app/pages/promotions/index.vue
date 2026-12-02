@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { LocationQueryValue } from 'vue-router'
 import {
   PROMOTIONS_ALL_SITES,
   PROMOTIONS_DEFAULT_DISCOUNT,
@@ -23,11 +22,6 @@ const { formatInteger } = useNumberFormat()
 const { useSiteListQuery } = useSiteQuery()
 const { usePromotionPageQuery } = usePromotionQuery()
 const sites = useSiteListQuery()
-
-function queryText(value: LocationQueryValue | LocationQueryValue[] | undefined): string {
-  const first = Array.isArray(value) ? value[0] : value
-  return typeof first === 'string' ? first : ''
-}
 
 function updateQuery(changes: Record<string, string | undefined>, resetPage = true) {
   router.replace({ query: { ...route.query, ...changes, ...(resetPage ? { page: undefined } : {}) } })

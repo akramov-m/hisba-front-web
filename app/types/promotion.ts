@@ -1,5 +1,7 @@
 export type PromotionSort = 'DISCOUNT' | 'NEWEST' | 'PRICE_ASC' | 'PRICE_DESC'
 
+export type PromotionStatus = 'ACTIVE' | 'ENDED'
+
 export type PriceAvailability = 'IN_STOCK' | 'OUT_OF_STOCK' | 'PRE_ORDER' | 'UNKNOWN'
 
 export interface PromotionProduct {
@@ -35,6 +37,8 @@ export interface Promotion {
   site: PromotionSite | null
   price: PromotionPrice | null
   startedAt: string | null
+  status: PromotionStatus | null
+  endedAt: string | null
 }
 
 export interface PromotionPage {
