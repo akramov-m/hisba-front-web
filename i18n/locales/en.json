@@ -1,0 +1,259 @@
+{
+  "errors": {
+    "network": "Could not connect to the server. Check your internet connection and try again."
+  },
+  "menu": {
+    "groupRadar": "Radar",
+    "groupAnalysis": "Analysis",
+    "promotions": "Promotions",
+    "promotionCheck": "Promotion check",
+    "competitors": "Competitors",
+    "priceHistory": "Price history",
+    "brands": "Brands",
+    "marketplaces": "Marketplaces",
+    "dashboard": "Dashboard"
+  },
+  "sidebar": {
+    "navigation": "Navigation",
+    "version": "System online · {version}",
+    "sectionLoading": "Loading…",
+    "sectionEmpty": "Nothing here yet",
+    "sectionError": "Could not load"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "breadcrumb": "Location"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "An overview of products, prices and changes across marketplaces",
+    "stats": {
+      "products": "Tracked products",
+      "productsHint": "Across all marketplaces",
+      "marketplaces": "Marketplaces",
+      "marketplacesHint": "Connected sites",
+      "brands": "Brands",
+      "brandsHint": "Detected brands",
+      "priceChanges": "Price changes",
+      "priceChangesHint": "Last 24 hours"
+    },
+    "panels": {
+      "priceTrend": "Price trend",
+      "priceTrendHint": "Average price over time",
+      "marketplaceShare": "Marketplace share",
+      "marketplaceShareHint": "By number of products",
+      "latestChanges": "Latest price changes",
+      "latestChangesHint": "Products with the biggest change",
+      "topBrands": "Top brands",
+      "topBrandsHint": "By number of products"
+    },
+    "empty": {
+      "title": "No data yet",
+      "description": "A chart will appear here once the backend is connected"
+    }
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "description": "This section is in progress"
+  },
+  "promotions": {
+    "title": "Promotions",
+    "description": "Active promotions and discounts across marketplaces"
+  },
+  "competitors": {
+    "title": "Competitors",
+    "description": "Competing sellers and their prices"
+  },
+  "priceHistory": {
+    "title": "Price history",
+    "description": "How product prices change over time"
+  },
+  "brands": {
+    "title": "Brands",
+    "description": "Tracked brands and their products"
+  },
+  "marketplaces": {
+    "title": "Marketplaces",
+    "description": "Prices and promotions on this marketplace",
+    "loadError": "Could not load marketplaces",
+    "notFound": "Marketplace not found",
+    "notFoundHint": "This marketplace does not exist or was removed. Pick another one in the menu on the left",
+    "unnamed": "Unnamed marketplace",
+    "period": "Period",
+    "periodDays": "{count} days",
+    "sections": "Sections",
+    "loadDashboardError": "Could not load data",
+    "tabs": {
+      "overview": "Overview",
+      "products": "Products",
+      "promotions": "Promotions",
+      "priceChanges": "Price changes",
+      "categories": "Categories",
+      "brands": "Brands"
+    },
+    "stats": {
+      "products": "Total products",
+      "productsAdded": "newly added",
+      "onSale": "On sale now",
+      "onSaleShare": "of the assortment",
+      "averageDiscount": "Average discount",
+      "averageDiscountChange": "vs previous period",
+      "averageDiscountNoChange": "No data for the previous period",
+      "priceChanges": "Price changes",
+      "priceUp": "up",
+      "priceDown": "down",
+      "outOfStock": "Out of stock",
+      "outOfStockShare": "not in stock",
+      "brands": "Brands",
+      "brandsAdded": "new brands",
+      "pp": "{value} pp"
+    },
+    "chart": {
+      "title": "Promotion dynamics",
+      "description": "Products on sale and average discount per day",
+      "onSale": "Products on sale",
+      "discount": "Average discount, %",
+      "empty": "No promotions in this period",
+      "emptyHint": "Try another period"
+    }
+  },
+  "validation": {
+    "required": "Fill in this field",
+    "tooLong": "The text is too long",
+    "positiveNumber": "Enter a positive number",
+    "percent": "The percent must be below 100"
+  },
+  "promotionCheck": {
+    "title": "Promotion check",
+    "description": "Check whether a discount is real from a price tag photo or a product link",
+    "modes": {
+      "label": "Check method",
+      "photo": "Photo",
+      "link": "Link or QR"
+    },
+    "form": {
+      "imageLabel": "Upload a photo of a price tag, banner or product page",
+      "imageHint": "JPEG, PNG or WebP, up to {size} MB",
+      "imageType": "Upload a JPEG, PNG or WebP image",
+      "imageSize": "The image is larger than {size} MB",
+      "photoNote": "AI reads the prices on the photo, the check takes 2–5 seconds",
+      "linkLabel": "Product link or QR text",
+      "linkPlaceholder": "https://idea.uz/product/...",
+      "linkHint": "A product link on a tracked marketplace or the text of a scanned QR code",
+      "submit": "Check",
+      "checking": "Checking…"
+    },
+    "empty": {
+      "title": "No checks yet",
+      "description": "Upload a photo or paste a link: the verdict, price history and rules appear here"
+    },
+    "verdict": {
+      "checkedAt": "Checked: {date}",
+      "confidence": "AI confidence {value}"
+    },
+    "verdicts": {
+      "compliant": "Compliant",
+      "violation": "Violation",
+      "insufficientData": "Not enough data",
+      "notRegulated": "Rule does not apply",
+      "noPromotion": "No discount found",
+      "productNotFound": "Product not found",
+      "ambiguousProduct": "Choose the product"
+    },
+    "sources": {
+      "photo": "Photo (AI)",
+      "code": "Link / QR",
+      "manual": "Manual"
+    },
+    "review": {
+      "title": "Confirm the prices",
+      "description": "The AI was not sure about the prices. Check them below and correct them if needed"
+    },
+    "claim": {
+      "title": "Promotion prices",
+      "description": "Prices shown on the label",
+      "oldPrice": "Old price",
+      "newPrice": "Promotional price",
+      "discountPercent": "Discount",
+      "submit": "Check again",
+      "cancel": "Cancel",
+      "edit": "Correct prices"
+    },
+    "candidates": {
+      "title": "Matching products",
+      "description": "The product is not clear. Choose the one on the photo",
+      "score": "Match {value}",
+      "select": "Choose"
+    },
+    "analysis": {
+      "promoPrice": "Promotional price",
+      "promotionStart": "Promotion started: {date}",
+      "promotionStartAssumed": "Not seen on the site, check date: {date}",
+      "promotionStartUnknown": "Promotion start unknown",
+      "shownOldPrice": "Shown old price",
+      "shownOldPriceHint": "The \"before\" price the shop shows",
+      "referencePrice": "Lowest price in 30 days",
+      "referenceWindow": "Between {start} – {end}",
+      "referenceMissing": "No price history before the promotion",
+      "advertisedDiscount": "Advertised discount",
+      "advertisedDiscountHint": "From the shown prices",
+      "realDiscount": "Real discount",
+      "realDiscountHint": "Against the lowest price in 30 days"
+    },
+    "history": {
+      "title": "Price history",
+      "description": "Prices seen on the site and the lowest price in 30 days",
+      "price": "Price",
+      "oldPrice": "Old price on the site",
+      "reference": "Lowest price in 30 days",
+      "empty": "No price history"
+    },
+    "product": {
+      "title": "Product",
+      "site": "Marketplace",
+      "brand": "Brand",
+      "model": "Model",
+      "category": "Category",
+      "open": "Open on the site"
+    },
+    "rules": {
+      "title": "Rules",
+      "description": "The result of each check",
+      "critical": "Key",
+      "categoryExemption": "Category",
+      "lowestPrice30d": "Lowest price in 30 days",
+      "historyCoverage": "Price history coverage",
+      "discountPercentMatches": "Discount percent",
+      "currentPriceMatches": "Current price on the site"
+    },
+    "ruleStatus": {
+      "passed": "Passed",
+      "failed": "Broken",
+      "warning": "Warning",
+      "inconclusive": "Inconclusive",
+      "skipped": "Does not apply",
+      "exempt": "Exempt"
+    },
+    "errors": {
+      "title": "Could not check",
+      "invalidRequest": "The request is invalid. Check the entered data",
+      "imageRejected": "The file is not a readable image or is too small",
+      "imageTooLarge": "The image is too large",
+      "notAPromotion": "No price tag, banner or product page found on the photo",
+      "unsupportedCode": "The link does not point to a product on a tracked marketplace",
+      "extractionFailed": "The AI could not read the photo. Try again later",
+      "upstreamFailed": "The price data service did not answer. Try again later"
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "errors": {
+    "network": "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова."
+  },
+  "menu": {
+    "groupRadar": "Радар",
+    "groupAnalysis": "Аналитика",
+    "promotions": "Акции",
+    "promotionCheck": "Проверка акций",
+    "competitors": "Конкуренты",
+    "priceHistory": "История цен",
+    "brands": "Бренды",
+    "marketplaces": "Маркетплейсы",
+    "dashboard": "Дашборд"
+  },
+  "sidebar": {
+    "navigation": "Навигация",
+    "version": "Система активна · {version}",
+    "sectionLoading": "Загрузка…",
+    "sectionEmpty": "Пока пусто",
+    "sectionError": "Не удалось загрузить"
+  },
+  "header": {
+    "openMenu": "Открыть меню",
+    "collapseSidebar": "Свернуть панель",
+    "expandSidebar": "Развернуть панель",
+    "breadcrumb": "Расположение"
+  },
+  "theme": {
+    "label": "Тема",
+    "system": "Системная",
+    "light": "Светлая",
+    "dark": "Тёмная"
+  },
+  "locale": {
+    "label": "Язык"
+  },
+  "dashboard": {
+    "title": "Дашборд",
+    "description": "Общая картина по товарам, ценам и изменениям на маркетплейсах",
+    "stats": {
+      "products": "Отслеживаемые товары",
+      "productsHint": "По всем маркетплейсам",
+      "marketplaces": "Маркетплейсы",
+      "marketplacesHint": "Подключённые сайты",
+      "brands": "Бренды",
+      "brandsHint": "Найденные бренды",
+      "priceChanges": "Изменения цен",
+      "priceChangesHint": "За последние 24 часа"
+    },
+    "panels": {
+      "priceTrend": "Динамика цен",
+      "priceTrendHint": "Изменение средней цены во времени",
+      "marketplaceShare": "Доля маркетплейсов",
+      "marketplaceShareHint": "По количеству товаров",
+      "latestChanges": "Последние изменения цен",
+      "latestChangesHint": "Товары с наибольшим изменением",
+      "topBrands": "Топ брендов",
+      "topBrandsHint": "По количеству товаров"
+    },
+    "empty": {
+      "title": "Данных пока нет",
+      "description": "После подключения бэкенда здесь появится график"
+    }
+  },
+  "comingSoon": {
+    "title": "Скоро",
+    "description": "Этот раздел в разработке"
+  },
+  "promotions": {
+    "title": "Акции",
+    "description": "Активные акции и скидки на маркетплейсах"
+  },
+  "competitors": {
+    "title": "Конкуренты",
+    "description": "Продавцы-конкуренты и их цены"
+  },
+  "priceHistory": {
+    "title": "История цен",
+    "description": "Изменение цен на товары во времени"
+  },
+  "brands": {
+    "title": "Бренды",
+    "description": "Отслеживаемые бренды и их товары"
+  },
+  "marketplaces": {
+    "title": "Маркетплейсы",
+    "description": "Цены и акции на этом маркетплейсе",
+    "loadError": "Не удалось загрузить маркетплейсы",
+    "notFound": "Маркетплейс не найден",
+    "notFoundHint": "Такого маркетплейса нет или он удалён. Выберите другой в меню слева",
+    "unnamed": "Маркетплейс без названия",
+    "period": "Период",
+    "periodDays": "{count} дн.",
+    "sections": "Разделы",
+    "loadDashboardError": "Не удалось загрузить данные",
+    "tabs": {
+      "overview": "Обзор",
+      "products": "Товары",
+      "promotions": "Акции",
+      "priceChanges": "Изменения цен",
+      "categories": "Категории",
+      "brands": "Бренды"
+    },
+    "stats": {
+      "products": "Всего товаров",
+      "productsAdded": "новых",
+      "onSale": "Сейчас в акции",
+      "onSaleShare": "от ассортимента",
+      "averageDiscount": "Средняя скидка",
+      "averageDiscountChange": "к прошлому периоду",
+      "averageDiscountNoChange": "Нет данных за прошлый период",
+      "priceChanges": "Изменения цен",
+      "priceUp": "выросли",
+      "priceDown": "снизились",
+      "outOfStock": "Нет в наличии",
+      "outOfStockShare": "нет на складе",
+      "brands": "Бренды",
+      "brandsAdded": "новых брендов",
+      "pp": "{value} п.п."
+    },
+    "chart": {
+      "title": "Динамика акций",
+      "description": "Число товаров в акции и средняя скидка по дням",
+      "onSale": "Товары в акции",
+      "discount": "Средняя скидка, %",
+      "empty": "В этом периоде акций не было",
+      "emptyHint": "Попробуйте выбрать другой период"
+    }
+  },
+  "validation": {
+    "required": "Заполните поле",
+    "tooLong": "Слишком длинный текст",
+    "positiveNumber": "Введите положительное число",
+    "percent": "Процент должен быть меньше 100"
+  },
+  "promotionCheck": {
+    "title": "Проверка акций",
+    "description": "Проверьте честность скидки по фото ценника или ссылке на товар",
+    "modes": {
+      "label": "Способ проверки",
+      "photo": "Фото",
+      "link": "Ссылка или QR"
+    },
+    "form": {
+      "imageLabel": "Загрузите фото ценника, баннера или страницы товара",
+      "imageHint": "JPEG, PNG или WebP, до {size} МБ",
+      "imageType": "Загрузите изображение JPEG, PNG или WebP",
+      "imageSize": "Изображение больше {size} МБ",
+      "photoNote": "Цены на фото распознаёт AI, проверка занимает 2–5 секунд",
+      "linkLabel": "Ссылка на товар или текст QR",
+      "linkPlaceholder": "https://idea.uz/product/...",
+      "linkHint": "Ссылка на товар отслеживаемого маркетплейса или текст отсканированного QR",
+      "submit": "Проверить",
+      "checking": "Проверяем…"
+    },
+    "empty": {
+      "title": "Проверок пока нет",
+      "description": "Загрузите фото или вставьте ссылку: здесь появятся вердикт, история цен и правила"
+    },
+    "verdict": {
+      "checkedAt": "Проверено: {date}",
+      "confidence": "Уверенность AI {value}"
+    },
+    "verdicts": {
+      "compliant": "Соответствует правилу",
+      "violation": "Не соответствует правилу",
+      "insufficientData": "Недостаточно данных",
+      "notRegulated": "Правило не применяется",
+      "noPromotion": "Скидка не найдена",
+      "productNotFound": "Товар не найден",
+      "ambiguousProduct": "Выберите товар"
+    },
+    "sources": {
+      "photo": "Фото (AI)",
+      "code": "Ссылка / QR",
+      "manual": "Вручную"
+    },
+    "review": {
+      "title": "Подтвердите цены",
+      "description": "AI не смог точно распознать цены. Проверьте их ниже и при необходимости исправьте"
+    },
+    "claim": {
+      "title": "Цены акции",
+      "description": "Цены, указанные на ценнике",
+      "oldPrice": "Старая цена",
+      "newPrice": "Цена по акции",
+      "discountPercent": "Скидка",
+      "submit": "Проверить снова",
+      "cancel": "Отмена",
+      "edit": "Исправить цены"
+    },
+    "candidates": {
+      "title": "Похожие товары",
+      "description": "Товар не определён однозначно. Выберите тот, что на фото",
+      "score": "Совпадение {value}",
+      "select": "Выбрать"
+    },
+    "analysis": {
+      "promoPrice": "Цена по акции",
+      "promotionStart": "Акция началась: {date}",
+      "promotionStartAssumed": "На сайте не видна, дата проверки: {date}",
+      "promotionStartUnknown": "Начало акции неизвестно",
+      "shownOldPrice": "Указанная старая цена",
+      "shownOldPriceHint": "Цена «до», которую показывает магазин",
+      "referencePrice": "Минимальная цена за 30 дней",
+      "referenceWindow": "В период {start} – {end}",
+      "referenceMissing": "Нет истории цен до акции",
+      "advertisedDiscount": "Заявленная скидка",
+      "advertisedDiscountHint": "По указанным ценам",
+      "realDiscount": "Реальная скидка",
+      "realDiscountHint": "Относительно минимальной цены за 30 дней"
+    },
+    "history": {
+      "title": "История цен",
+      "description": "Цены, замеченные на сайте, и минимальная цена за 30 дней",
+      "price": "Цена",
+      "oldPrice": "Старая цена на сайте",
+      "reference": "Минимальная цена за 30 дней",
+      "empty": "Нет истории цен"
+    },
+    "product": {
+      "title": "Товар",
+      "site": "Маркетплейс",
+      "brand": "Бренд",
+      "model": "Модель",
+      "category": "Категория",
+      "open": "Открыть на сайте"
+    },
+    "rules": {
+      "title": "Правила",
+      "description": "Результат каждой проверки",
+      "critical": "Основное",
+      "categoryExemption": "Категория",
+      "lowestPrice30d": "Минимальная цена за 30 дней",
+      "historyCoverage": "Полнота истории цен",
+      "discountPercentMatches": "Процент скидки",
+      "currentPriceMatches": "Текущая цена на сайте"
+    },
+    "ruleStatus": {
+      "passed": "Соблюдено",
+      "failed": "Нарушено",
+      "warning": "Предупреждение",
+      "inconclusive": "Не определено",
+      "skipped": "Не применяется",
+      "exempt": "Исключение"
+    },
+    "errors": {
+      "title": "Не удалось проверить",
+      "invalidRequest": "Неверный запрос. Проверьте введённые данные",
+      "imageRejected": "Файл не является читаемым изображением или слишком мал",
+      "imageTooLarge": "Изображение слишком большое",
+      "notAPromotion": "На фото не найден ценник, баннер или страница товара",
+      "unsupportedCode": "Ссылка не ведёт на товар отслеживаемого маркетплейса",
+      "extractionFailed": "AI не смог распознать фото. Попробуйте позже",
+      "upstreamFailed": "Сервис данных о ценах не ответил. Попробуйте позже"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.25rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+  --text-h1: 1.5rem;
+  --text-h1--line-height: 2rem;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.125rem;
+  --text-h2--line-height: 1.625rem;
+  --text-h2--font-weight: 600;
+  --text-h3: 0.9375rem;
+  --text-h3--line-height: 1.375rem;
+  --text-h3--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-overline: 0.6875rem;
+  --text-overline--line-height: 1rem;
+  --text-overline--letter-spacing: 0.08em;
+  --text-overline--font-weight: 600;
+
+  --color-hisba-50: #eef2ff;
+  --color-hisba-100: #e0e7ff;
+  --color-hisba-200: #c7d2fe;
+  --color-hisba-300: #a5b4fc;
+  --color-hisba-400: #818cf8;
+  --color-hisba-500: #6366f1;
+  --color-hisba-600: #4f46e5;
+  --color-hisba-700: #4338ca;
+  --color-hisba-800: #3730a3;
+  --color-hisba-900: #312e81;
+  --color-hisba-950: #1e1b4b;
+}
+
+:root {
+  --hisba-ease: cubic-bezier(0.2, 0, 0, 1);
+  --hisba-duration: 160ms;
+  --hisba-duration-slow: 280ms;
+  --hisba-liquid-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --hisba-liquid-duration: 520ms;
+  --hisba-liquid-fill: color-mix(in oklab, var(--ui-primary) 10%, var(--ui-bg));
+  --hisba-liquid-highlight: rgb(255 255 255 / 0.85);
+  --hisba-liquid-ring: color-mix(in oklab, var(--ui-primary) 28%, transparent);
+  --hisba-liquid-glow: 0 6px 16px -6px color-mix(in oklab, var(--ui-primary) 40%, transparent);
+  --hisba-liquid-shadow: inset 0 1px 0 0 var(--hisba-liquid-highlight), 0 0 0 1px var(--hisba-liquid-ring), var(--hisba-liquid-glow);
+  --hisba-liquid-line-glow: 0 0 10px 0 color-mix(in oklab, var(--ui-primary) 60%, transparent);
+  --hisba-page: #ffffff;
+  --hisba-sidebar: var(--hisba-page);
+  --hisba-panel: var(--ui-bg);
+  --hisba-sidebar-hover: var(--ui-bg-elevated);
+  --hisba-sidebar-active: color-mix(in oklab, var(--ui-primary) 9%, var(--ui-bg));
+  --hisba-panel-ring: color-mix(in oklab, var(--ui-border) 90%, transparent);
+  --hisba-panel-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 1px 0 rgb(0 0 0 / 0.02);
+  --hisba-card: var(--ui-bg-muted);
+  --hisba-card-ring: var(--ui-border);
+  --hisba-glass: color-mix(in oklab, var(--ui-bg) 72%, transparent);
+  --hisba-glass-edge: rgb(255 255 255 / 0.7);
+  --hisba-glass-clear: color-mix(in oklab, var(--hisba-page) 40%, transparent);
+  --hisba-chart-1: #6366f1;
+  --hisba-chart-2: #f47230;
+  --hisba-chart-3: #00b894;
+  --hisba-chart-4: #f2a600;
+  --hisba-chart-5: #ee7fac;
+  --hisba-chart-6: #008a17;
+  --hisba-chart-text: var(--ui-text-muted);
+  --hisba-chart-text-strong: var(--ui-text-highlighted);
+  --hisba-chart-grid: var(--ui-border-muted);
+  --hisba-chart-axis: var(--ui-border);
+  --hisba-chart-crosshair: var(--ui-border-accented);
+  --hisba-chart-tooltip: var(--ui-bg-elevated);
+  --hisba-chart-surface: var(--hisba-panel);
+}
+
+.dark {
+  --ui-bg: #0f1014;
+  --ui-bg-muted: #15161b;
+  --ui-bg-elevated: #191a20;
+  --ui-bg-accented: #22232a;
+  --ui-border: #23242b;
+  --ui-border-muted: #1d1e24;
+  --ui-border-accented: #30313a;
+
+  --hisba-page: #000000;
+  --hisba-sidebar: var(--hisba-page);
+  --hisba-panel: var(--ui-bg);
+  --hisba-sidebar-hover: color-mix(in oklab, var(--ui-bg-elevated) 70%, transparent);
+  --hisba-sidebar-active: color-mix(in oklab, var(--ui-primary) 14%, var(--ui-bg));
+  --hisba-panel-ring: var(--ui-border);
+  --hisba-panel-shadow: 0 1px 2px 0 rgb(0 0 0 / 0), 0 1px 1px 0 rgb(0 0 0 / 0);
+  --hisba-card: #14151a;
+  --hisba-card-ring: #26272f;
+  --hisba-glass: color-mix(in oklab, var(--ui-bg) 70%, transparent);
+  --hisba-glass-edge: rgb(255 255 255 / 0.06);
+  --hisba-glass-clear: color-mix(in oklab, var(--hisba-page) 40%, transparent);
+  --hisba-chart-1: #818cf8;
+  --hisba-chart-2: #e76624;
+  --hisba-chart-3: #00a888;
+  --hisba-chart-4: #d28e05;
+  --hisba-chart-5: #e24d8b;
+  --hisba-chart-6: #0aac23;
+  --hisba-liquid-fill: color-mix(in oklab, var(--ui-primary) 22%, var(--ui-bg-elevated));
+  --hisba-liquid-highlight: rgb(255 255 255 / 0.14);
+  --hisba-liquid-ring: color-mix(in oklab, var(--ui-primary) 40%, transparent);
+  --hisba-liquid-glow: 0 6px 18px -6px color-mix(in oklab, var(--ui-primary) 55%, transparent);
+  --hisba-liquid-shadow: inset 0 1px 0 0 var(--hisba-liquid-highlight), 0 0 0 1px var(--hisba-liquid-ring), var(--hisba-liquid-glow);
+}
+
+@utility glass {
+  background-color: var(--hisba-glass);
+  --tw-inset-shadow: inset 0 1px 0 0 var(--hisba-glass-edge);
+  @apply backdrop-blur-xl backdrop-saturate-150;
+
+  @media (prefers-reduced-transparency: reduce) {
+    @apply bg-default backdrop-blur-none;
+  }
+}
+
+@keyframes hisba-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+
+@utility fade-in {
+  animation: hisba-fade-in var(--hisba-duration-slow) var(--hisba-ease) both;
+}
+
+@utility ease-smooth {
+  transition-timing-function: var(--hisba-ease);
+}
+
+@utility glass-clear {
+  background-color: var(--hisba-glass-clear);
+  @apply backdrop-blur-md backdrop-saturate-150;
+
+  @media (prefers-reduced-transparency: reduce) {
+    @apply bg-default backdrop-blur-none;
+  }
+}
+
+@utility panel-surface {
+  background-color: var(--hisba-panel);
+  box-shadow: 0 0 0 1px var(--hisba-panel-ring), var(--hisba-panel-shadow);
+}
+
+@utility card-surface {
+  background-color: var(--hisba-card);
+  box-shadow: 0 0 0 1px var(--hisba-card-ring);
+}
+
+@utility liquid-glass {
+  background-image: linear-gradient(to bottom, var(--hisba-liquid-highlight), transparent 65%);
+  @apply backdrop-blur-md backdrop-saturate-150;
+
+  @media (prefers-reduced-transparency: reduce) {
+    @apply backdrop-blur-none;
+  }
+}
+
+@keyframes hisba-liquid-stretch {
+  0% {
+    scale: 1 1;
+  }
+  30% {
+    scale: 1.14 0.86;
+  }
+  60% {
+    scale: 0.96 1.05;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@utility liquid-stretch {
+  animation: hisba-liquid-stretch var(--hisba-liquid-duration) var(--hisba-liquid-ease);
+}
+
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-feature-settings: "cv11", "ss01", "ss03";
+    text-rendering: optimizeLegibility;
+    @apply antialiased;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  label,
+  [role="button"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"] {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate;
+    transition-timing-function: var(--hisba-ease);
+    transition-duration: var(--hisba-duration);
+  }
+
+  svg {
+    transition-property: color, fill, stroke, opacity, transform, rotate;
+    transition-timing-function: var(--hisba-ease);
+    transition-duration: var(--hisba-duration);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, caret-color, fill, stroke, box-shadow !important;
+  transition-duration: var(--hisba-duration-slow) !important;
+  transition-timing-function: var(--hisba-ease) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--hisba-duration-slow);
+  animation-timing-function: ease-in-out;
+}
+
+.page-enter-active {
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.page-leave-active {
+  transition: opacity 100ms ease-in;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+
+  .page-enter-from {
+    transform: none;
+  }
+}

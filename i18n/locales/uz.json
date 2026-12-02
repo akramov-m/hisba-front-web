@@ -1,0 +1,259 @@
+{
+  "errors": {
+    "network": "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."
+  },
+  "menu": {
+    "groupRadar": "Radar",
+    "groupAnalysis": "Tahlil",
+    "dashboard": "Dashboard",
+    "promotions": "Aksiyalar",
+    "promotionCheck": "Aksiya tekshiruvi",
+    "competitors": "Raqobatchilar",
+    "priceHistory": "Narx tarixi",
+    "brands": "Brendlar",
+    "marketplaces": "Marketplace'lar"
+  },
+  "sidebar": {
+    "navigation": "Navigatsiya",
+    "version": "Tizim faol · {version}",
+    "sectionLoading": "Yuklanmoqda…",
+    "sectionEmpty": "Hozircha bo'sh",
+    "sectionError": "Yuklab bo'lmadi"
+  },
+  "header": {
+    "openMenu": "Menyuni ochish",
+    "collapseSidebar": "Sidebarni yig'ish",
+    "expandSidebar": "Sidebarni yoyish",
+    "breadcrumb": "Joylashuv"
+  },
+  "theme": {
+    "label": "Mavzu",
+    "system": "Tizim",
+    "light": "Yorug'",
+    "dark": "Qorong'i"
+  },
+  "locale": {
+    "label": "Til"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Marketplace'lardagi mahsulotlar, narxlar va o'zgarishlar bo'yicha umumiy ko'rinish",
+    "stats": {
+      "products": "Kuzatilayotgan mahsulotlar",
+      "productsHint": "Barcha marketplace'lar bo'yicha",
+      "marketplaces": "Marketplace'lar",
+      "marketplacesHint": "Ulangan saytlar",
+      "brands": "Brendlar",
+      "brandsHint": "Aniqlangan brendlar",
+      "priceChanges": "Narx o'zgarishlari",
+      "priceChangesHint": "So'nggi 24 soat"
+    },
+    "panels": {
+      "priceTrend": "Narx dinamikasi",
+      "priceTrendHint": "O'rtacha narxning vaqt bo'yicha o'zgarishi",
+      "marketplaceShare": "Marketplace'lar ulushi",
+      "marketplaceShareHint": "Mahsulotlar soni bo'yicha",
+      "latestChanges": "So'nggi narx o'zgarishlari",
+      "latestChangesHint": "Eng ko'p o'zgargan mahsulotlar",
+      "topBrands": "Top brendlar",
+      "topBrandsHint": "Mahsulotlar soni bo'yicha"
+    },
+    "empty": {
+      "title": "Ma'lumot hali yo'q",
+      "description": "Backend ulangach bu yerda diagramma ko'rinadi"
+    }
+  },
+  "comingSoon": {
+    "title": "Tez orada",
+    "description": "Bu bo'lim ustida ish ketmoqda"
+  },
+  "promotions": {
+    "title": "Aksiyalar",
+    "description": "Marketplace'lardagi faol aksiyalar va chegirmalar"
+  },
+  "competitors": {
+    "title": "Raqobatchilar",
+    "description": "Raqobatchi sotuvchilar va ularning narxlari"
+  },
+  "priceHistory": {
+    "title": "Narx tarixi",
+    "description": "Mahsulot narxlarining vaqt bo'yicha o'zgarishi"
+  },
+  "brands": {
+    "title": "Brendlar",
+    "description": "Kuzatilayotgan brendlar va ularning mahsulotlari"
+  },
+  "marketplaces": {
+    "title": "Marketplace'lar",
+    "description": "Shu marketplace bo'yicha narxlar va aksiyalar",
+    "loadError": "Marketplace'larni yuklab bo'lmadi",
+    "notFound": "Marketplace topilmadi",
+    "notFoundHint": "Bunday marketplace yo'q yoki o'chirilgan. Chap menyudan boshqasini tanlang",
+    "unnamed": "Nomsiz marketplace",
+    "period": "Davr",
+    "periodDays": "{count} kun",
+    "sections": "Bo'limlar",
+    "loadDashboardError": "Ma'lumotlarni yuklab bo'lmadi",
+    "tabs": {
+      "overview": "Umumiy",
+      "products": "Mahsulotlar",
+      "promotions": "Aksiyalar",
+      "priceChanges": "Narx o'zgarishlari",
+      "categories": "Kategoriyalar",
+      "brands": "Brendlar"
+    },
+    "stats": {
+      "products": "Jami mahsulotlar",
+      "productsAdded": "yangi qo'shilgan",
+      "onSale": "Hozir aksiyada",
+      "onSaleShare": "assortimentdan",
+      "averageDiscount": "O'rtacha chegirma",
+      "averageDiscountChange": "o'tgan davrga",
+      "averageDiscountNoChange": "O'tgan davr bilan solishtirib bo'lmaydi",
+      "priceChanges": "Narx o'zgarishlari",
+      "priceUp": "oshdi",
+      "priceDown": "tushdi",
+      "outOfStock": "Mavjud emas",
+      "outOfStockShare": "stokda yo'q",
+      "brands": "Brendlar",
+      "brandsAdded": "yangi brend",
+      "pp": "{value} pp"
+    },
+    "chart": {
+      "title": "Aksiya dinamikasi",
+      "description": "Har kuni aksiyadagi mahsulotlar soni va o'rtacha chegirma",
+      "onSale": "Aksiyadagi mahsulotlar",
+      "discount": "O'rtacha chegirma, %",
+      "empty": "Bu davrda aksiyalar bo'lmagan",
+      "emptyHint": "Boshqa davrni tanlab ko'ring"
+    }
+  },
+  "validation": {
+    "required": "Maydonni to'ldiring",
+    "tooLong": "Matn juda uzun",
+    "positiveNumber": "Musbat son kiriting",
+    "percent": "Foiz 100 dan kichik bo'lishi kerak"
+  },
+  "promotionCheck": {
+    "title": "Aksiya tekshiruvi",
+    "description": "Narx yorlig'i rasmi yoki mahsulot havolasi bo'yicha chegirma haqiqiyligini tekshiring",
+    "modes": {
+      "label": "Tekshirish usuli",
+      "photo": "Rasm",
+      "link": "Havola yoki QR"
+    },
+    "form": {
+      "imageLabel": "Narx yorlig'i, banner yoki mahsulot sahifasi rasmini yuklang",
+      "imageHint": "JPEG, PNG yoki WebP, {size} MB gacha",
+      "imageType": "Faqat JPEG, PNG yoki WebP rasm yuklang",
+      "imageSize": "Rasm {size} MB dan katta",
+      "photoNote": "Rasmdagi narxlarni AI o'qiydi, tekshiruv 2–5 soniya davom etadi",
+      "linkLabel": "Mahsulot havolasi yoki QR matni",
+      "linkPlaceholder": "https://idea.uz/product/...",
+      "linkHint": "Kuzatilayotgan marketplace'dagi mahsulot havolasi yoki skanerlangan QR matni",
+      "submit": "Tekshirish",
+      "checking": "Tekshirilmoqda…"
+    },
+    "empty": {
+      "title": "Hali tekshiruv yo'q",
+      "description": "Rasm yuklang yoki havola kiriting: natija, narx tarixi va qoidalar shu yerda chiqadi"
+    },
+    "verdict": {
+      "checkedAt": "Tekshirildi: {date}",
+      "confidence": "AI ishonchi {value}"
+    },
+    "verdicts": {
+      "compliant": "Qoidaga mos",
+      "violation": "Qoidaga mos emas",
+      "insufficientData": "Ma'lumot yetarli emas",
+      "notRegulated": "Qoida tegishli emas",
+      "noPromotion": "Chegirma topilmadi",
+      "productNotFound": "Mahsulot topilmadi",
+      "ambiguousProduct": "Mahsulotni tanlang"
+    },
+    "sources": {
+      "photo": "Rasm (AI)",
+      "code": "Havola / QR",
+      "manual": "Qo'lda"
+    },
+    "review": {
+      "title": "Narxlarni tasdiqlang",
+      "description": "AI narxlarni aniq o'qiy olmadi. Quyidagi narxlarni tekshiring va kerak bo'lsa tuzating"
+    },
+    "claim": {
+      "title": "Aksiya narxlari",
+      "description": "Yorliqda ko'rsatilgan narxlar",
+      "oldPrice": "Oldingi narx",
+      "newPrice": "Aksiya narxi",
+      "discountPercent": "Chegirma",
+      "submit": "Qayta tekshirish",
+      "cancel": "Bekor qilish",
+      "edit": "Narxlarni tuzatish"
+    },
+    "candidates": {
+      "title": "Mos mahsulotlar",
+      "description": "Mahsulot aniq topilmadi. Rasmdagisini tanlang",
+      "score": "Moslik {value}",
+      "select": "Tanlash"
+    },
+    "analysis": {
+      "promoPrice": "Aksiya narxi",
+      "promotionStart": "Aksiya boshlangan: {date}",
+      "promotionStartAssumed": "Saytda ko'rinmagan, tekshiruv sanasi: {date}",
+      "promotionStartUnknown": "Aksiya boshlanishi noma'lum",
+      "shownOldPrice": "Ko'rsatilgan oldingi narx",
+      "shownOldPriceHint": "Do'kon ko'rsatgan \"oldin\" narxi",
+      "referencePrice": "30 kunlik eng past narx",
+      "referenceWindow": "{start} – {end} oralig'ida",
+      "referenceMissing": "Aksiyadan oldin narx tarixi yo'q",
+      "advertisedDiscount": "E'lon qilingan chegirma",
+      "advertisedDiscountHint": "Ko'rsatilgan narxlar bo'yicha",
+      "realDiscount": "Haqiqiy chegirma",
+      "realDiscountHint": "30 kunlik eng past narxga nisbatan"
+    },
+    "history": {
+      "title": "Narx tarixi",
+      "description": "Saytda kuzatilgan narxlar va 30 kunlik eng past narx",
+      "price": "Narx",
+      "oldPrice": "Saytdagi oldingi narx",
+      "reference": "30 kunlik eng past narx",
+      "empty": "Narx tarixi yo'q"
+    },
+    "product": {
+      "title": "Mahsulot",
+      "site": "Marketplace",
+      "brand": "Brend",
+      "model": "Model",
+      "category": "Kategoriya",
+      "open": "Saytda ochish"
+    },
+    "rules": {
+      "title": "Qoidalar",
+      "description": "Har bir tekshiruv natijasi",
+      "critical": "Asosiy",
+      "categoryExemption": "Kategoriya",
+      "lowestPrice30d": "30 kunlik eng past narx",
+      "historyCoverage": "Narx tarixi to'liqligi",
+      "discountPercentMatches": "Chegirma foizi",
+      "currentPriceMatches": "Saytdagi joriy narx"
+    },
+    "ruleStatus": {
+      "passed": "Mos",
+      "failed": "Buzilgan",
+      "warning": "Ogohlantirish",
+      "inconclusive": "Aniqlanmadi",
+      "skipped": "Tegishli emas",
+      "exempt": "Istisno"
+    },
+    "errors": {
+      "title": "Tekshirib bo'lmadi",
+      "invalidRequest": "So'rov noto'g'ri. Kiritilgan ma'lumotlarni tekshiring",
+      "imageRejected": "Fayl o'qiladigan rasm emas yoki juda kichik",
+      "imageTooLarge": "Rasm hajmi juda katta",
+      "notAPromotion": "Rasmda narx yorlig'i, banner yoki mahsulot sahifasi topilmadi",
+      "unsupportedCode": "Havola kuzatilayotgan marketplace'dagi mahsulotga olib bormaydi",
+      "extractionFailed": "AI rasmni o'qiy olmadi. Birozdan keyin qayta urinib ko'ring",
+      "upstreamFailed": "Narx ma'lumotlari xizmati javob bermadi. Birozdan keyin qayta urinib ko'ring"
+    }
+  }
+}
