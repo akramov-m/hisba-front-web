@@ -139,6 +139,31 @@
   transition-timing-function: var(--hisba-ease);
 }
 
+@utility typing-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: var(--ui-primary);
+  animation: hisba-caret-blink 1s steps(2, start) infinite;
+}
+
+@keyframes hisba-caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@utility app-scroll {
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
 @utility glass-clear {
   background-color: var(--hisba-glass-clear);
   @apply backdrop-blur-md backdrop-saturate-150;
@@ -197,8 +222,14 @@
     height: 0;
   }
 
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -267,7 +298,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .app-scroll {
     scroll-behavior: auto;
   }
 

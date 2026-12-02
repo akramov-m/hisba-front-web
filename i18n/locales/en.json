@@ -1,17 +1,18 @@
 {
   "errors": {
-    "network": "Could not connect to the server. Check your internet connection and try again."
+    "network": "Could not connect to the server. Check your internet connection and try again.",
+    "forbidden": "You don't have access to this section"
   },
   "menu": {
     "groupRadar": "Radar",
-    "groupAnalysis": "Analysis",
     "promotions": "Promotions",
     "promotionCheck": "Promotion check",
     "competitors": "Competitors",
-    "priceHistory": "Price history",
-    "brands": "Brands",
     "marketplaces": "Marketplaces",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "groupControl": "Control",
+    "fakeDiscounts": "Fake discounts",
+    "employees": "Employees"
   },
   "sidebar": {
     "navigation": "Navigation",
@@ -38,6 +39,7 @@
   "dashboard": {
     "title": "Dashboard",
     "description": "An overview of products, prices and changes across marketplaces",
+    "loadError": "Could not load the dashboard data",
     "stats": {
       "products": "Tracked products",
       "productsHint": "Across all marketplaces",
@@ -46,7 +48,20 @@
       "brands": "Brands",
       "brandsHint": "Detected brands",
       "priceChanges": "Price changes",
-      "priceChangesHint": "Last 24 hours"
+      "priceChangesHint": "Last 24 hours",
+      "priceUp": "Price went up",
+      "priceDown": "Price went down"
+    },
+    "ranking": {
+      "title": "Top promoters",
+      "description": "Marketplaces ranked by the share of products on sale",
+      "rank": "#",
+      "marketplace": "Marketplace",
+      "share": "Share of products on sale",
+      "discount": "Average discount",
+      "discountShort": "discount",
+      "products": "{onSale} / {priced} products",
+      "empty": "No promotion data yet"
     },
     "panels": {
       "priceTrend": "Price trend",
@@ -69,19 +84,53 @@
   },
   "promotions": {
     "title": "Promotions",
-    "description": "Active promotions and discounts across marketplaces"
+    "description": "Active promotions and discounts across marketplaces",
+    "count": "{count} promotions",
+    "range": "{first}–{last} of {total}",
+    "searchPlaceholder": "Search by product name",
+    "filters": {
+      "site": "Marketplace",
+      "allSites": "All marketplaces",
+      "discount": "Discount",
+      "sort": "Sort"
+    },
+    "sort": {
+      "discount": "Biggest discount",
+      "newest": "Newest first",
+      "priceAsc": "Cheapest first",
+      "priceDesc": "Most expensive first"
+    },
+    "discount": {
+      "all": "Any discount",
+      "from10": "From 10%",
+      "from30": "From 30%",
+      "from50": "From 50%"
+    },
+    "columns": {
+      "product": "Product",
+      "site": "Marketplace",
+      "price": "Price",
+      "discount": "Discount",
+      "actions": "Actions"
+    },
+    "availability": {
+      "outOfStock": "Out of stock",
+      "preOrder": "Pre-order"
+    },
+    "since": "since {date}",
+    "unnamed": "Unnamed product",
+    "openOnSite": "{name} — open on the site",
+    "loadError": "Could not load promotions",
+    "empty": "No promotions yet",
+    "emptyHint": "Discounts on the marketplaces will show up here",
+    "noResults": "Nothing found",
+    "noResultsHint": "Try another search or filters",
+    "aiDetails": "AI details",
+    "aiDetailsFor": "AI explanation of {name}"
   },
   "competitors": {
     "title": "Competitors",
     "description": "Competing sellers and their prices"
-  },
-  "priceHistory": {
-    "title": "Price history",
-    "description": "How product prices change over time"
-  },
-  "brands": {
-    "title": "Brands",
-    "description": "Tracked brands and their products"
   },
   "marketplaces": {
     "title": "Marketplaces",
@@ -132,7 +181,10 @@
     "required": "Fill in this field",
     "tooLong": "The text is too long",
     "positiveNumber": "Enter a positive number",
-    "percent": "The percent must be below 100"
+    "percent": "The percent must be below 100",
+    "email": "Enter a valid email address",
+    "passwordLength": "The password must be 8–72 characters",
+    "code": "Enter the 6-digit code"
   },
   "promotionCheck": {
     "title": "Promotion check",
@@ -152,7 +204,11 @@
       "linkPlaceholder": "https://idea.uz/product/...",
       "linkHint": "A product link on a tracked marketplace or the text of a scanned QR code",
       "submit": "Check",
-      "checking": "Checking…"
+      "checking": "Checking…",
+      "photoTitle": "Price tag photo",
+      "linkTitle": "Product link",
+      "imageDrop": "Drop the image here or click to choose",
+      "linkNote": "A link check runs without AI, instantly"
     },
     "empty": {
       "title": "No checks yet",
@@ -204,7 +260,7 @@
       "shownOldPrice": "Shown old price",
       "shownOldPriceHint": "The \"before\" price the shop shows",
       "referencePrice": "Lowest price in 30 days",
-      "referenceWindow": "Between {start} – {end}",
+      "referenceWindow": "Between {range}",
       "referenceMissing": "No price history before the promotion",
       "advertisedDiscount": "Advertised discount",
       "advertisedDiscountHint": "From the shown prices",
@@ -254,6 +310,307 @@
       "unsupportedCode": "The link does not point to a product on a tracked marketplace",
       "extractionFailed": "The AI could not read the photo. Try again later",
       "upstreamFailed": "The price data service did not answer. Try again later"
+    },
+    "conclusion": {
+      "title": "AI conclusion",
+      "description": "The check result and its explanation",
+      "analyzing": "Analyzing…",
+      "analyzingHint": "The AI is reading the prices and comparing them with the price history",
+      "claimTitle": "Detected prices"
+    }
+  },
+  "base": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "changeFile": "Change image",
+    "removeFile": "Remove",
+    "closeConfirmTitle": "Close this window?",
+    "closeConfirmDescription": "What you entered will not be saved.",
+    "closeConfirmStay": "Stay",
+    "closeConfirmLeave": "Close"
+  },
+  "roles": {
+    "citizen": "Citizen",
+    "employee": "Employee",
+    "admin": "Super admin"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "logout": "Sign out",
+    "email": "Email",
+    "emailPlaceholder": "you{'@'}gmail.com",
+    "password": "Password",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "First Last",
+    "continueAsGuest": "Continue without an account",
+    "accountMenu": "Account menu: {name}"
+  },
+  "login": {
+    "title": "Sign in to Hisba",
+    "description": "Use your email and password",
+    "submit": "Sign in",
+    "noAccount": "Don't have an account?",
+    "toRegister": "Sign up",
+    "errors": {
+      "invalidCredentials": "Wrong email or password"
+    }
+  },
+  "register": {
+    "title": "Create an account",
+    "description": "We'll send a confirmation code to your email",
+    "emailHint": "Only Gmail addresses are accepted for now",
+    "passwordHint": "{min}–{max} characters",
+    "submit": "Send code",
+    "hasAccount": "Already have an account?",
+    "toLogin": "Sign in",
+    "verifyTitle": "Confirm your email",
+    "verifyDescription": "Enter the 6-digit code from the email",
+    "codeSent": "A confirmation code was sent to",
+    "codeExpires": "The code is valid until {time}",
+    "code": "Confirmation code",
+    "verify": "Confirm",
+    "resend": "Resend code",
+    "resendIn": "Resend in {time}",
+    "changeEmail": "Change email",
+    "errors": {
+      "invalid": "Invalid data. Use a Gmail address and an 8–72 character password",
+      "emailTaken": "This email is already registered",
+      "tooSoon": "A code was sent recently. Try again in a moment",
+      "mailFailed": "Could not send the code by email. Try again later",
+      "invalidCode": "The code is wrong or expired. After too many attempts, request a new code",
+      "noPending": "No registration request found. Start again"
+    }
+  },
+  "date": {
+    "dayMonth": "{month} {day}",
+    "dayMonthYear": "{month} {day}, {year}",
+    "withTime": "{date}, {time}",
+    "withWeekday": "{weekday}, {date}",
+    "range": "{from} – {to}",
+    "months": {
+      "january": "January",
+      "february": "February",
+      "march": "March",
+      "april": "April",
+      "may": "May",
+      "june": "June",
+      "july": "July",
+      "august": "August",
+      "september": "September",
+      "october": "October",
+      "november": "November",
+      "december": "December"
+    },
+    "monthsShort": {
+      "january": "Jan",
+      "february": "Feb",
+      "march": "Mar",
+      "april": "Apr",
+      "may": "May",
+      "june": "Jun",
+      "july": "Jul",
+      "august": "Aug",
+      "september": "Sep",
+      "october": "Oct",
+      "november": "Nov",
+      "december": "Dec"
+    },
+    "weekdays": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    }
+  },
+  "aiChat": {
+    "title": "Hisba AI",
+    "subtitle": "Promotions assistant",
+    "open": "Open the AI assistant",
+    "close": "Close the chat",
+    "reset": "New conversation",
+    "send": "Send",
+    "retry": "Try again",
+    "thinking": "The AI is writing",
+    "placeholder": "Ask about this promotion…",
+    "placeholderNoPromotion": "Choose a promotion first",
+    "welcomeTitle": "Hi! I am Hisba AI.",
+    "welcomeText": "Press \"AI details\" in the promotions list: I will explain whether the discount is real, what the price was before it and how good the deal is.",
+    "openPromotions": "Go to promotions",
+    "templateAnswer": "The AI is busy, this answer was built from a template",
+    "suggestions": {
+      "isReal": "Is this discount real?",
+      "priceBefore": "What was the price before?",
+      "worthBuying": "Is it worth buying now?"
+    },
+    "errors": {
+      "notFound": "The AI service could not find this promotion. It may have ended.",
+      "invalid": "The question could not be read. Try a shorter one.",
+      "upstream": "The price data service did not answer. Try again in a moment.",
+      "unavailable": "Could not reach the AI service. Try again in a moment."
+    },
+    "details": {
+      "title": "About the promotion",
+      "rulesTitle": "Check results",
+      "conclusionTitle": "AI conclusion",
+      "intro": "«{product}» has been on sale at {site} since {date}.",
+      "introNoSite": "«{product}» has been on sale since {date}.",
+      "start": "When the promotion started the product cost {price}, and the shop showed {oldPrice} as the old price. From these prices the advertised discount is {percent}.",
+      "startNoOld": "When the promotion started the product cost {price}. The shop showed no old price.",
+      "current": "At the latest check ({date}) the price was {price}.",
+      "currentWithOld": "At the latest check ({date}) the price was {price}, and the site shows {oldPrice} as the old price.",
+      "window30": "In the 30 days before the promotion ({range}) the price ranged from {min} to {max}, with an average of {average}. The price was checked {observations} times, and the product was in stock {inStock} of them.",
+      "window30Empty": "There are not enough price observations for the 30 days before the promotion.",
+      "window120": "Over a longer period, 120 days before the promotion, the lowest price was {min} and the highest {max}.",
+      "rule": "By the rule, the old price must be the lowest price of the 30 days before the promotion, which is {reference}. Against that price the buyer really saves {real}."
+    }
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "fakeDiscounts": {
+    "title": "Fake discounts",
+    "description": "Promotions where the price was raised first or the old price was inflated",
+    "count": "{count} cases",
+    "range": "{first}–{last} / {total}",
+    "unnamed": "Unnamed product",
+    "openOnSite": "Open on the site",
+    "realShort": "real: {value}",
+    "loadError": "Could not load the cases",
+    "empty": "No fake discounts found yet",
+    "emptyHint": "The system checks promotions every day; detected cases appear here",
+    "noResults": "Nothing found",
+    "noResultsHint": "Try changing the filters",
+    "detailTitle": "Fake discount case",
+    "detailDescription": "Evidence and review result",
+    "detailLoadError": "Could not load the case",
+    "status": {
+      "new": "New",
+      "reviewed": "Reviewed",
+      "all": "All"
+    },
+    "filters": {
+      "status": "Status",
+      "site": "Marketplace",
+      "allSites": "All marketplaces",
+      "type": "Type",
+      "allTypes": "All types"
+    },
+    "types": {
+      "priceRaised": "Price raised before",
+      "inflatedOldPrice": "Inflated old price"
+    },
+    "columns": {
+      "product": "Product",
+      "site": "Marketplace",
+      "price": "Promo price",
+      "discount": "Discount",
+      "status": "Status"
+    },
+    "errors": {
+      "notFound": "Case not found",
+      "alreadyReviewed": "This case has already been reviewed"
+    },
+    "details": {
+      "promotionPrice": "Promo price",
+      "claimedDiscount": "Claimed discount",
+      "claimedHint": "Shown by the seller",
+      "realDiscount": "Real discount",
+      "realHint": "Against the 30-day lowest price",
+      "priceRange": "Price before the promotion",
+      "priceRangeHint": "Lowest and highest in 30 days",
+      "range": "{min} – {max}",
+      "findingsTitle": "What was found",
+      "timelineTitle": "Tracking",
+      "promotionStartedAt": "Promotion started",
+      "firstPromotionStartedAt": "First promotion started",
+      "detectedAt": "First detected",
+      "lastDetectedAt": "Last detected",
+      "detectionsCount": "Detected",
+      "times": "{count} times",
+      "observations": "30-day observations",
+      "observationsValue": "{count} prices"
+    },
+    "findings": {
+      "priceRaised": "Before the promotion, on {date}, the price was raised from {from} to {to} (+{percent}). Then {price} was shown as a “discount” — the level before the raise.",
+      "priceRaisedNoDate": "Before the promotion the price was raised from {from} to {to} (+{percent}). Then {price} was shown as a “discount” — the level before the raise.",
+      "inflatedOldPrice": "The shown old price {oldPrice} is {percent} above the highest price of the last 30 days ({highest}). The product was never sold at that price."
+    },
+    "review": {
+      "title": "Review",
+      "reviewedBy": "Reviewed by {name} · {date}",
+      "noNote": "No note left",
+      "noteLabel": "Note",
+      "notePlaceholder": "For example: a warning was sent to the seller",
+      "noteHelp": "Optional. Mark it after the seller has been notified.",
+      "submit": "Mark reviewed",
+      "success": "The case was marked as reviewed"
+    },
+    "warning": {
+      "send": "Send message",
+      "success": "Warning sent",
+      "successHint": "Sent at {time}",
+      "unavailable": "Could not send the warning. Try again a bit later.",
+      "confirmTitle": "Send the warning?",
+      "confirmText": "The seller will receive a warning about this case with all the evidence. A sent message cannot be recalled.",
+      "confirmSubmit": "Send",
+      "sent": "Sent"
+    }
+  },
+  "employees": {
+    "title": "Employees",
+    "description": "Accounts of Competition Committee employees",
+    "count": "{count} employees",
+    "range": "{first}–{last} / {total}",
+    "add": "Add employee",
+    "searchPlaceholder": "Search by name or email",
+    "filters": {
+      "status": "Status"
+    },
+    "status": {
+      "all": "All employees",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "employee": "Employee",
+      "email": "Email",
+      "status": "Status",
+      "createdAt": "Added",
+      "actions": "Actions"
+    },
+    "loadError": "Could not load employees",
+    "empty": "No employees yet",
+    "emptyHint": "Add the first employee — they will see the fake discounts section",
+    "noResults": "No one found",
+    "noResultsHint": "Try changing the search or filter",
+    "edit": "Edit",
+    "actionsFor": "Actions for {name}",
+    "deactivate": "Deactivate",
+    "deactivateTitle": "Deactivate employee",
+    "deactivateText": "{name} ({email}) will not be able to sign in and all sessions will end. The account is kept for history and can be activated again.",
+    "deactivateConfirm": "Deactivate",
+    "created": "Employee added",
+    "updated": "Changes saved",
+    "deactivated": "Employee deactivated",
+    "errors": {
+      "invalid": "The data is invalid. Check the fields.",
+      "notFound": "Employee not found",
+      "emailTaken": "An account with this email already exists"
+    },
+    "form": {
+      "createTitle": "New employee",
+      "createDescription": "The employee signs in with this email and password",
+      "editTitle": "Edit employee",
+      "emailPlaceholder": "employee{'@'}example.com",
+      "newPassword": "New password",
+      "newPasswordHint": "Leave empty to keep it. {min}–{max} characters; changing it ends the employee sessions.",
+      "enabled": "Active",
+      "enabledHint": "When off, the employee cannot sign in",
+      "save": "Save",
+      "create": "Add"
     }
   }
 }

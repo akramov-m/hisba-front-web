@@ -55,8 +55,11 @@ export interface PromotionCheckReportEmits {
   manual: [request: CheckManualRequest]
 }
 
-export interface PromotionCheckVerdictProps {
-  report: CheckReport
+export interface PromotionCheckConclusionProps {
+  report: CheckReport | null
+  analyzing: boolean
+  refreshing: boolean
+  errorMessage: string | null
 }
 
 export interface PromotionCheckProductProps {

@@ -12,7 +12,8 @@ const props = withDefaults(defineProps<BaseBarChartProps>(), {
 
 const container = ref<HTMLElement | null>(null)
 const { theme } = useChartTheme(container)
-const { formatInteger, formatPercent, formatShortDate, formatLongDate } = useNumberFormat()
+const { formatInteger, formatPercent } = useNumberFormat()
+const { formatDateShort, formatWeekdayDate } = useDate()
 
 const categories = computed(() => props.bars.points.map(([date]) => date))
 const hasData = computed(() => props.bars.points.some(([, value]) => value !== null && value > 0))
@@ -38,7 +39,7 @@ function formatTooltip(entries: ChartTooltipEntry | ChartTooltipEntry[]): string
       + `</div>`
   })
   return `<div style="display:grid;gap:6px;min-width:180px;max-width:260px">`
-    + `<div>${escapeHtml(formatLongDate(String(first.axisValue)))}</div>${rows.join('')}</div>`
+    + `<div>${escapeHtml(formatWeekdayDate(String(first.axisValue)) ?? '')}</div>${rows.join('')}</div>`
 }
 
 const option = computed<EChartsOption | null>(() => {
@@ -99,9 +100,9 @@ const option = computed<EChartsOption | null>(() => {
     xAxis: withTrend
       ? [
           { ...xAxisBase, gridIndex: 0, axisLabel: { show: false } },
-          { ...xAxisBase, gridIndex: 1, axisLabel: { ...textStyle, hideOverlap: true, formatter: (value: string) => formatShortDate(value) } },
+          { ...xAxisBase, gridIndex: 1, axisLabel: { ...textStyle, hideOverlap: true, formatter: (value: string) => formatDateShort(value) ?? '' } },
         ]
-      : [{ ...xAxisBase, axisLabel: { ...textStyle, hideOverlap: true, formatter: (value: string) => formatShortDate(value) } }],
+      : [{ ...xAxisBase, axisLabel: { ...textStyle, hideOverlap: true, formatter: (value: string) => formatDateShort(value) ?? '' } }],
     yAxis: withTrend
       ? [
           { ...yAxisBase, gridIndex: 0, axisLabel: { ...textStyle, formatter: (value: number) => formatInteger(value) ?? '' } },

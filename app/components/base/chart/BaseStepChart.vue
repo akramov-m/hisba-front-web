@@ -32,7 +32,7 @@ const valueFormat = computed(() => {
 
 const axisValueFormat = computed(() => new Intl.NumberFormat(locale.value, { notation: 'compact', maximumFractionDigits: 1 }))
 
-const dateTimeFormat = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeStyle: 'short' }))
+const { formatDateTime, formatDateShort } = useDate()
 
 function formatTooltip(entries: ChartTooltipEntry | ChartTooltipEntry[]): string {
   const list = Array.isArray(entries) ? entries : [entries]
@@ -40,7 +40,7 @@ function formatTooltip(entries: ChartTooltipEntry | ChartTooltipEntry[]): string
   if (!first || !theme.value) {
     return ''
   }
-  const time = dateTimeFormat.value.format(new Date(first.axisValue as string | number))
+  const time = formatDateTime(first.axisValue as string | number) ?? ''
   const rows = list.map((entry) => {
     const point = entry.value as [string, number | null] | undefined
     const amount = point?.[1]
@@ -107,7 +107,7 @@ const option = computed<EChartsOption | null>(() => {
       type: 'time',
       axisLine: { lineStyle: { color: palette.axis } },
       axisTick: { show: false },
-      axisLabel: { ...textStyle, hideOverlap: true },
+      axisLabel: { ...textStyle, hideOverlap: true, formatter: (value: number) => formatDateShort(value) ?? '' },
       splitLine: { show: false },
     },
     yAxis: {

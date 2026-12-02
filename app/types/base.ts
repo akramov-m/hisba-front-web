@@ -1,4 +1,5 @@
 import type { ButtonProps, DropdownMenuItem, FormSchema, FormState } from '@nuxt/ui'
+import type { RouteLocationRaw } from 'vue-router'
 import type { IconComponent } from '~/types/common'
 
 export interface BaseButtonProps {
@@ -13,6 +14,8 @@ export interface BaseButtonProps {
   disabled?: boolean
   block?: boolean
   ariaLabel?: string
+  to?: string | RouteLocationRaw
+  target?: '_blank' | '_self'
 }
 
 export interface BaseDrawerProps {
@@ -34,6 +37,7 @@ export interface BaseDropdownMenuProps {
   items: BaseDropdownMenuItem[] | BaseDropdownMenuItem[][]
   side?: FloatingSide
   align?: 'start' | 'center' | 'end'
+  wide?: boolean
 }
 
 export interface BaseSkeletonProps {
@@ -62,6 +66,7 @@ export interface BaseEmptyStateProps {
   icon: IconComponent
   title: string
   description?: string
+  plain?: boolean
 }
 
 export type ChartPoint = [time: string, value: number | null]
@@ -132,8 +137,8 @@ export interface BaseInputProps {
   hint?: string
   help?: string
   placeholder?: string
-  type?: 'text' | 'url' | 'search'
-  inputmode?: 'text' | 'numeric' | 'decimal' | 'url' | 'search'
+  type?: 'text' | 'url' | 'search' | 'email'
+  inputmode?: 'text' | 'numeric' | 'decimal' | 'url' | 'search' | 'email'
   autocomplete?: string
   icon?: IconComponent
   required?: boolean
@@ -169,4 +174,121 @@ export interface BaseAlertProps {
   icon?: IconComponent
   color?: BaseColor
   variant?: 'solid' | 'outline' | 'soft' | 'subtle'
+}
+
+export interface BasePasswordInputProps {
+  name?: string
+  label?: string
+  hint?: string
+  help?: string
+  placeholder?: string
+  autocomplete?: 'current-password' | 'new-password'
+  required?: boolean
+  disabled?: boolean
+  size?: 'sm' | 'md' | 'lg'
+}
+
+export interface BasePinInputProps {
+  name?: string
+  label?: string
+  help?: string
+  length: number
+  disabled?: boolean
+}
+
+export type PinDigits = (number | undefined)[]
+
+export interface BasePinInputEmits {
+  complete: [value: string]
+}
+
+export interface BaseSelectItem<T extends string> {
+  value: T
+  label: string
+}
+
+export interface BaseSelectProps<T extends string> {
+  items: BaseSelectItem<T>[]
+  label: string
+  icon?: IconComponent
+  size?: 'sm' | 'md' | 'lg'
+}
+
+export interface BasePaginationProps {
+  total: number
+  pageSize: number
+}
+
+export interface BaseModalCenterProps {
+  title?: string
+  description?: string
+  size?: 'sm' | 'md' | 'lg'
+  dismissible?: boolean
+  dirty?: boolean
+}
+
+export interface BaseModalSideProps {
+  title?: string
+  description?: string
+  size?: 'md' | 'lg' | 'xl'
+  dismissible?: boolean
+  dirty?: boolean
+}
+
+export interface BaseModalCloseConfirmEmits {
+  confirm: []
+}
+
+export interface BaseTextareaProps {
+  name?: string
+  label?: string
+  hint?: string
+  help?: string
+  placeholder?: string
+  rows?: number
+  maxlength?: number
+  required?: boolean
+  disabled?: boolean
+}
+
+export interface BaseSwitchProps {
+  name?: string
+  label: string
+  description?: string
+  disabled?: boolean
+}
+
+export type BaseTableBreakpoint = 'sm' | 'md' | 'lg' | 'xl'
+
+export interface BaseTableColumn {
+  key: string
+  label: string
+  align?: 'left' | 'right'
+  class?: string
+  hideLabel?: boolean
+  visibleFrom?: BaseTableBreakpoint
+}
+
+export interface BaseTableProps<T extends object> {
+  data: T[]
+  columns: BaseTableColumn[]
+  label: string
+  loading?: boolean
+  dimmed?: boolean
+  skeletonRows?: number
+  height?: string
+  selectable?: boolean
+}
+
+export interface BaseTableEmits<T extends object> {
+  select: [row: T]
+}
+
+export interface BaseTableColumnDefinition {
+  key: string
+  labelKey: string
+  align?: 'left' | 'right'
+  class?: string
+  hideLabel?: boolean
+  visibleFrom?: BaseTableBreakpoint
 }

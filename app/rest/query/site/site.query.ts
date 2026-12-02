@@ -3,7 +3,7 @@ import type { AxiosError } from 'axios'
 import type { MaybeRefOrGetter } from 'vue'
 import { siteService } from '~/rest/service/site/site.service'
 import type { ApiError } from '~/types/common'
-import type { DateRange, Site, SiteDashboard } from '~/types/site'
+import type { DateRange, Site, SiteDashboard, SitesOverview } from '~/types/site'
 
 export function useSiteQuery() {
   const useSiteListQuery = () => useQuery<Site[], AxiosError<ApiError>>({
@@ -18,5 +18,10 @@ export function useSiteQuery() {
     placeholderData: keepPreviousData,
   })
 
-  return { useSiteListQuery, useSiteDashboardQuery }
+  const useSiteOverviewQuery = () => useQuery<SitesOverview, AxiosError<ApiError>>({
+    queryKey: ['site', 'overview'],
+    queryFn: siteService.getOverview,
+  })
+
+  return { useSiteListQuery, useSiteDashboardQuery, useSiteOverviewQuery }
 }

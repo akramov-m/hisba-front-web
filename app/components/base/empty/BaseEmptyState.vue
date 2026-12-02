@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import type { BaseEmptyStateProps } from '~/types/base'
 
-defineProps<BaseEmptyStateProps>()
+withDefaults(defineProps<BaseEmptyStateProps>(), {
+  plain: false,
+})
 </script>
 
 <template>
-  <div class="flex h-full min-h-56 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-default px-6 py-10 text-center">
+  <div
+    class="flex h-full min-h-56 flex-col items-center justify-center gap-3 rounded-lg px-6 py-10 text-center"
+    :class="!plain && 'border border-dashed border-default'"
+  >
     <span class="flex size-11 items-center justify-center rounded-full bg-elevated text-muted ring-1 ring-default">
       <component :is="icon" class="size-5" />
     </span>

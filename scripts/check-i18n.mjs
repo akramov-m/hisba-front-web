@@ -34,6 +34,7 @@ for (const [lang, entries] of Object.entries(messages)) {
   for (const [key, text] of Object.entries(entries)) {
     if (!(key in base)) errors.push(`[${lang}] key is not in ${BASE}.json: ${key}`)
     if (typeof text !== 'string' || text.trim() === '') errors.push(`[${lang}] empty message: ${key}`)
+    else if (text.replace(/\{'@'\}/g, '').includes('@')) errors.push(`[${lang}] unescaped @ in ${key} (write {'@'})`)
     else if (key in base && placeholders(text) !== placeholders(base[key])) {
       errors.push(`[${lang}] placeholders differ from ${BASE} in ${key}: {${placeholders(text)}} vs {${placeholders(base[key])}}`)
     }

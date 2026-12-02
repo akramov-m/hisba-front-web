@@ -50,7 +50,7 @@ const series = computed<ChartSeries[]>(() => {
       zoom
     >
       <template #empty>
-        <BaseEmptyState :icon="IconTrendingUp" :title="t('promotionCheck.history.empty')" />
+        <BaseEmptyState plain :icon="IconTrendingUp" :title="t('promotionCheck.history.empty')" />
       </template>
     </BaseStepChart>
   </BasePanel>

@@ -1,17 +1,18 @@
 {
   "errors": {
-    "network": "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова."
+    "network": "Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова.",
+    "forbidden": "У вас нет доступа к этому разделу"
   },
   "menu": {
     "groupRadar": "Радар",
-    "groupAnalysis": "Аналитика",
     "promotions": "Акции",
     "promotionCheck": "Проверка акций",
     "competitors": "Конкуренты",
-    "priceHistory": "История цен",
-    "brands": "Бренды",
     "marketplaces": "Маркетплейсы",
-    "dashboard": "Дашборд"
+    "dashboard": "Дашборд",
+    "groupControl": "Контроль",
+    "fakeDiscounts": "Фиктивные скидки",
+    "employees": "Сотрудники"
   },
   "sidebar": {
     "navigation": "Навигация",
@@ -38,6 +39,7 @@
   "dashboard": {
     "title": "Дашборд",
     "description": "Общая картина по товарам, ценам и изменениям на маркетплейсах",
+    "loadError": "Не удалось загрузить данные дашборда",
     "stats": {
       "products": "Отслеживаемые товары",
       "productsHint": "По всем маркетплейсам",
@@ -46,7 +48,20 @@
       "brands": "Бренды",
       "brandsHint": "Найденные бренды",
       "priceChanges": "Изменения цен",
-      "priceChangesHint": "За последние 24 часа"
+      "priceChangesHint": "За последние 24 часа",
+      "priceUp": "Цена выросла",
+      "priceDown": "Цена снизилась"
+    },
+    "ranking": {
+      "title": "Лидеры по акциям",
+      "description": "Рейтинг маркетплейсов по доле товаров на акции",
+      "rank": "#",
+      "marketplace": "Маркетплейс",
+      "share": "Доля товаров на акции",
+      "discount": "Средняя скидка",
+      "discountShort": "скидка",
+      "products": "{onSale} / {priced} товаров",
+      "empty": "Данных об акциях пока нет"
     },
     "panels": {
       "priceTrend": "Динамика цен",
@@ -69,19 +84,53 @@
   },
   "promotions": {
     "title": "Акции",
-    "description": "Активные акции и скидки на маркетплейсах"
+    "description": "Активные акции и скидки на маркетплейсах",
+    "count": "{count} акций",
+    "range": "{first}–{last} из {total}",
+    "searchPlaceholder": "Поиск по названию товара",
+    "filters": {
+      "site": "Маркетплейс",
+      "allSites": "Все маркетплейсы",
+      "discount": "Скидка",
+      "sort": "Сортировка"
+    },
+    "sort": {
+      "discount": "Самая большая скидка",
+      "newest": "Сначала новые",
+      "priceAsc": "Сначала дешевле",
+      "priceDesc": "Сначала дороже"
+    },
+    "discount": {
+      "all": "Любая скидка",
+      "from10": "От 10%",
+      "from30": "От 30%",
+      "from50": "От 50%"
+    },
+    "columns": {
+      "product": "Товар",
+      "site": "Маркетплейс",
+      "price": "Цена",
+      "discount": "Скидка",
+      "actions": "Действия"
+    },
+    "availability": {
+      "outOfStock": "Нет в наличии",
+      "preOrder": "Под заказ"
+    },
+    "since": "с {date}",
+    "unnamed": "Товар без названия",
+    "openOnSite": "{name} — открыть на сайте",
+    "loadError": "Не удалось загрузить акции",
+    "empty": "Акций пока нет",
+    "emptyHint": "Когда на маркетплейсах появятся скидки, они будут здесь",
+    "noResults": "Ничего не найдено",
+    "noResultsHint": "Измените поиск или фильтры",
+    "aiDetails": "Подробнее AI",
+    "aiDetailsFor": "Объяснение AI: {name}"
   },
   "competitors": {
     "title": "Конкуренты",
     "description": "Продавцы-конкуренты и их цены"
-  },
-  "priceHistory": {
-    "title": "История цен",
-    "description": "Изменение цен на товары во времени"
-  },
-  "brands": {
-    "title": "Бренды",
-    "description": "Отслеживаемые бренды и их товары"
   },
   "marketplaces": {
     "title": "Маркетплейсы",
@@ -132,7 +181,10 @@
     "required": "Заполните поле",
     "tooLong": "Слишком длинный текст",
     "positiveNumber": "Введите положительное число",
-    "percent": "Процент должен быть меньше 100"
+    "percent": "Процент должен быть меньше 100",
+    "email": "Введите корректный email",
+    "passwordLength": "Пароль должен содержать 8–72 символа",
+    "code": "Введите 6-значный код"
   },
   "promotionCheck": {
     "title": "Проверка акций",
@@ -152,7 +204,11 @@
       "linkPlaceholder": "https://idea.uz/product/...",
       "linkHint": "Ссылка на товар отслеживаемого маркетплейса или текст отсканированного QR",
       "submit": "Проверить",
-      "checking": "Проверяем…"
+      "checking": "Проверяем…",
+      "photoTitle": "Фото ценника",
+      "linkTitle": "Ссылка на товар",
+      "imageDrop": "Перетащите фото сюда или нажмите, чтобы выбрать",
+      "linkNote": "Проверка по ссылке идёт без AI и сразу"
     },
     "empty": {
       "title": "Проверок пока нет",
@@ -204,7 +260,7 @@
       "shownOldPrice": "Указанная старая цена",
       "shownOldPriceHint": "Цена «до», которую показывает магазин",
       "referencePrice": "Минимальная цена за 30 дней",
-      "referenceWindow": "В период {start} – {end}",
+      "referenceWindow": "В период {range}",
       "referenceMissing": "Нет истории цен до акции",
       "advertisedDiscount": "Заявленная скидка",
       "advertisedDiscountHint": "По указанным ценам",
@@ -254,6 +310,307 @@
       "unsupportedCode": "Ссылка не ведёт на товар отслеживаемого маркетплейса",
       "extractionFailed": "AI не смог распознать фото. Попробуйте позже",
       "upstreamFailed": "Сервис данных о ценах не ответил. Попробуйте позже"
+    },
+    "conclusion": {
+      "title": "Вывод AI",
+      "description": "Результат проверки и пояснение",
+      "analyzing": "Идёт анализ…",
+      "analyzingHint": "AI считывает цены и сверяет их с историей цен",
+      "claimTitle": "Распознанные цены"
+    }
+  },
+  "base": {
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль",
+    "changeFile": "Другое фото",
+    "removeFile": "Удалить",
+    "closeConfirmTitle": "Закрыть окно?",
+    "closeConfirmDescription": "Введённые данные не сохранятся.",
+    "closeConfirmStay": "Остаться",
+    "closeConfirmLeave": "Закрыть"
+  },
+  "roles": {
+    "citizen": "Гражданин",
+    "employee": "Сотрудник",
+    "admin": "Супер-админ"
+  },
+  "auth": {
+    "signIn": "Войти",
+    "logout": "Выйти",
+    "email": "Email",
+    "emailPlaceholder": "you{'@'}gmail.com",
+    "password": "Пароль",
+    "fullName": "Полное имя",
+    "fullNamePlaceholder": "Имя Фамилия",
+    "continueAsGuest": "Продолжить без регистрации",
+    "accountMenu": "Меню аккаунта: {name}"
+  },
+  "login": {
+    "title": "Вход в Hisba",
+    "description": "Войдите с помощью email и пароля",
+    "submit": "Войти",
+    "noAccount": "Нет аккаунта?",
+    "toRegister": "Зарегистрируйтесь",
+    "errors": {
+      "invalidCredentials": "Неверный email или пароль"
+    }
+  },
+  "register": {
+    "title": "Регистрация",
+    "description": "Создайте аккаунт: мы отправим код подтверждения на ваш email",
+    "emailHint": "Пока принимаются только адреса Gmail",
+    "passwordHint": "{min}–{max} символов",
+    "submit": "Отправить код",
+    "hasAccount": "Уже есть аккаунт?",
+    "toLogin": "Войти",
+    "verifyTitle": "Подтвердите email",
+    "verifyDescription": "Введите 6-значный код из письма",
+    "codeSent": "Код подтверждения отправлен на",
+    "codeExpires": "Код действует до {time}",
+    "code": "Код подтверждения",
+    "verify": "Подтвердить",
+    "resend": "Отправить код ещё раз",
+    "resendIn": "Повторно через {time}",
+    "changeEmail": "Изменить email",
+    "errors": {
+      "invalid": "Неверные данные. Используйте адрес Gmail, пароль — 8–72 символа",
+      "emailTaken": "Этот email уже зарегистрирован",
+      "tooSoon": "Код был отправлен недавно. Попробуйте чуть позже",
+      "mailFailed": "Не удалось отправить код на email. Попробуйте позже",
+      "invalidCode": "Неверный или просроченный код. Если попыток много, запросите новый код",
+      "noPending": "Заявка на регистрацию не найдена. Начните заново"
+    }
+  },
+  "date": {
+    "dayMonth": "{day} {month}",
+    "dayMonthYear": "{day} {month} {year}",
+    "withTime": "{date}, {time}",
+    "withWeekday": "{weekday}, {date}",
+    "range": "{from} – {to}",
+    "months": {
+      "january": "января",
+      "february": "февраля",
+      "march": "марта",
+      "april": "апреля",
+      "may": "мая",
+      "june": "июня",
+      "july": "июля",
+      "august": "августа",
+      "september": "сентября",
+      "october": "октября",
+      "november": "ноября",
+      "december": "декабря"
+    },
+    "monthsShort": {
+      "january": "янв",
+      "february": "фев",
+      "march": "мар",
+      "april": "апр",
+      "may": "мая",
+      "june": "июн",
+      "july": "июл",
+      "august": "авг",
+      "september": "сен",
+      "october": "окт",
+      "november": "ноя",
+      "december": "дек"
+    },
+    "weekdays": {
+      "sunday": "Воскресенье",
+      "monday": "Понедельник",
+      "tuesday": "Вторник",
+      "wednesday": "Среда",
+      "thursday": "Четверг",
+      "friday": "Пятница",
+      "saturday": "Суббота"
+    }
+  },
+  "aiChat": {
+    "title": "Hisba AI",
+    "subtitle": "Помощник по акциям",
+    "open": "Открыть AI-помощника",
+    "close": "Закрыть чат",
+    "reset": "Новый диалог",
+    "send": "Отправить",
+    "retry": "Повторить",
+    "thinking": "AI пишет ответ",
+    "placeholder": "Задайте вопрос об этой акции…",
+    "placeholderNoPromotion": "Сначала выберите акцию",
+    "welcomeTitle": "Здравствуйте! Я Hisba AI.",
+    "welcomeText": "Нажмите «Подробнее AI» в списке акций: я объясню, настоящая ли скидка, какой была цена до акции и насколько она выгодна.",
+    "openPromotions": "Перейти к акциям",
+    "templateAnswer": "AI сейчас недоступен, ответ составлен по шаблону",
+    "suggestions": {
+      "isReal": "Эта скидка настоящая?",
+      "priceBefore": "Какой была цена до акции?",
+      "worthBuying": "Стоит ли покупать сейчас?"
+    },
+    "errors": {
+      "notFound": "Эта акция не найдена в AI-сервисе. Возможно, она уже закончилась.",
+      "invalid": "Не удалось прочитать вопрос. Попробуйте короче.",
+      "upstream": "Сервис цен не ответил. Попробуйте чуть позже.",
+      "unavailable": "Не удалось подключиться к AI-сервису. Попробуйте чуть позже."
+    },
+    "details": {
+      "title": "Об акции",
+      "rulesTitle": "Результаты проверки",
+      "conclusionTitle": "Вывод AI",
+      "intro": "На сайте {site} товар «{product}» продаётся по акции с {date}.",
+      "introNoSite": "Товар «{product}» продаётся по акции с {date}.",
+      "start": "В начале акции товар стоил {price}, а магазин указал старую цену {oldPrice}. По этим ценам заявленная скидка — {percent}.",
+      "startNoOld": "В начале акции товар стоил {price}. Старую цену магазин не указал.",
+      "current": "При последней проверке ({date}) цена была {price}.",
+      "currentWithOld": "При последней проверке ({date}) цена была {price}, а старой ценой на сайте указано {oldPrice}.",
+      "window30": "За 30 дней до акции ({range}) цена менялась от {min} до {max}, средняя цена — {average}. За это время цену проверили {observations} раз, из них {inStock} раз товар был в наличии.",
+      "window30Empty": "За 30 дней до акции по цене этого товара недостаточно наблюдений.",
+      "window120": "За более долгий период, 120 дней до акции, самая низкая цена была {min}, самая высокая — {max}.",
+      "rule": "По правилу старой ценой должна быть указана самая низкая цена за 30 дней до акции, то есть {reference}. Относительно неё покупатель на самом деле экономит {real}."
+    }
+  },
+  "common": {
+    "cancel": "Отмена"
+  },
+  "fakeDiscounts": {
+    "title": "Фиктивные скидки",
+    "description": "Акции, где цену заранее подняли или завысили старую цену",
+    "count": "Случаев: {count}",
+    "range": "{first}–{last} / {total}",
+    "unnamed": "Товар без названия",
+    "openOnSite": "Открыть на сайте",
+    "realShort": "реально: {value}",
+    "loadError": "Не удалось загрузить случаи",
+    "empty": "Фиктивных скидок пока не найдено",
+    "emptyHint": "Система ежедневно проверяет акции, найденные случаи появятся здесь",
+    "noResults": "Ничего не найдено",
+    "noResultsHint": "Измените фильтры",
+    "detailTitle": "Случай фиктивной скидки",
+    "detailDescription": "Доказательства и результат проверки",
+    "detailLoadError": "Не удалось загрузить случай",
+    "status": {
+      "new": "Новые",
+      "reviewed": "Рассмотренные",
+      "all": "Все"
+    },
+    "filters": {
+      "status": "Статус",
+      "site": "Маркетплейс",
+      "allSites": "Все маркетплейсы",
+      "type": "Тип",
+      "allTypes": "Все типы"
+    },
+    "types": {
+      "priceRaised": "Цену подняли перед акцией",
+      "inflatedOldPrice": "Завышена старая цена"
+    },
+    "columns": {
+      "product": "Товар",
+      "site": "Маркетплейс",
+      "price": "Цена по акции",
+      "discount": "Скидка",
+      "status": "Статус"
+    },
+    "errors": {
+      "notFound": "Случай не найден",
+      "alreadyReviewed": "Этот случай уже рассмотрен"
+    },
+    "details": {
+      "promotionPrice": "Цена по акции",
+      "claimedDiscount": "Заявленная скидка",
+      "claimedHint": "Указал продавец",
+      "realDiscount": "Реальная скидка",
+      "realHint": "От минимальной цены за 30 дней",
+      "priceRange": "Цена до акции",
+      "priceRangeHint": "Минимум и максимум за 30 дней",
+      "range": "{min} – {max}",
+      "findingsTitle": "Что обнаружено",
+      "timelineTitle": "Наблюдение",
+      "promotionStartedAt": "Начало акции",
+      "firstPromotionStartedAt": "Начало первой акции",
+      "detectedAt": "Впервые обнаружено",
+      "lastDetectedAt": "Последнее обнаружение",
+      "detectionsCount": "Обнаружено",
+      "times": "{count} раз(а)",
+      "observations": "Наблюдения за 30 дней",
+      "observationsValue": "Цен: {count}"
+    },
+    "findings": {
+      "priceRaised": "Перед акцией, {date}, цену подняли с {from} до {to} (+{percent}). Затем {price} показали как «скидку» — это уровень цены до повышения.",
+      "priceRaisedNoDate": "Перед акцией цену подняли с {from} до {to} (+{percent}). Затем {price} показали как «скидку» — это уровень цены до повышения.",
+      "inflatedOldPrice": "Указанная старая цена {oldPrice} на {percent} выше максимальной цены за 30 дней ({highest}). По этой цене товар не продавался."
+    },
+    "review": {
+      "title": "Рассмотрение",
+      "reviewedBy": "Рассмотрел(а) {name} · {date}",
+      "noNote": "Без комментария",
+      "noteLabel": "Комментарий",
+      "notePlaceholder": "Например: продавцу отправлено предупреждение",
+      "noteHelp": "Необязательно. Отметьте после уведомления продавца.",
+      "submit": "Рассмотрено",
+      "success": "Случай отмечен как рассмотренный"
+    },
+    "warning": {
+      "send": "Отправить сообщение",
+      "success": "Предупреждение отправлено",
+      "successHint": "Время отправки: {time}",
+      "unavailable": "Не удалось отправить предупреждение. Повторите попытку позже.",
+      "confirmTitle": "Отправить предупреждение?",
+      "confirmText": "Продавцу будет отправлено предупреждение по этому случаю со всеми доказательствами. Отправленное сообщение нельзя отозвать.",
+      "confirmSubmit": "Отправить",
+      "sent": "Отправлено"
+    }
+  },
+  "employees": {
+    "title": "Сотрудники",
+    "description": "Учётные записи сотрудников Комитета по конкуренции",
+    "count": "Сотрудников: {count}",
+    "range": "{first}–{last} / {total}",
+    "add": "Добавить сотрудника",
+    "searchPlaceholder": "Поиск по имени или email",
+    "filters": {
+      "status": "Статус"
+    },
+    "status": {
+      "all": "Все сотрудники",
+      "active": "Активен",
+      "inactive": "Неактивен"
+    },
+    "columns": {
+      "employee": "Сотрудник",
+      "email": "Email",
+      "status": "Статус",
+      "createdAt": "Добавлен",
+      "actions": "Действия"
+    },
+    "loadError": "Не удалось загрузить сотрудников",
+    "empty": "Сотрудников пока нет",
+    "emptyHint": "Добавьте первого сотрудника — он увидит раздел фиктивных скидок",
+    "noResults": "Никто не найден",
+    "noResultsHint": "Измените поиск или фильтр",
+    "edit": "Изменить",
+    "actionsFor": "{name} — действия",
+    "deactivate": "Деактивировать",
+    "deactivateTitle": "Деактивация сотрудника",
+    "deactivateText": "{name} ({email}) не сможет войти, все сеансы будут завершены. Учётная запись сохранится для истории, её можно снова активировать.",
+    "deactivateConfirm": "Деактивировать",
+    "created": "Сотрудник добавлен",
+    "updated": "Изменения сохранены",
+    "deactivated": "Сотрудник деактивирован",
+    "errors": {
+      "invalid": "Неверные данные. Проверьте поля.",
+      "notFound": "Сотрудник не найден",
+      "emailTaken": "Учётная запись с этим email уже существует"
+    },
+    "form": {
+      "createTitle": "Новый сотрудник",
+      "createDescription": "Сотрудник будет входить с этим email и паролем",
+      "editTitle": "Изменение сотрудника",
+      "emailPlaceholder": "employee{'@'}example.com",
+      "newPassword": "Новый пароль",
+      "newPasswordHint": "Оставьте пустым, чтобы не менять. {min}–{max} символов; при смене сеансы сотрудника завершатся.",
+      "enabled": "Активен",
+      "enabledHint": "Если выключить, сотрудник не сможет войти",
+      "save": "Сохранить",
+      "create": "Добавить"
     }
   }
 }

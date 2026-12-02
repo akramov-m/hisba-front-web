@@ -7,7 +7,6 @@ import PromotionCheckClaimForm from '~/features/promotion-check/PromotionCheckCl
 import PromotionCheckHistory from '~/features/promotion-check/PromotionCheckHistory.vue'
 import PromotionCheckProduct from '~/features/promotion-check/PromotionCheckProduct.vue'
 import PromotionCheckRules from '~/features/promotion-check/PromotionCheckRules.vue'
-import PromotionCheckVerdict from '~/features/promotion-check/PromotionCheckVerdict.vue'
 import type { CheckManualRequest } from '~/types/check'
 import type { PromotionCheckClaimFormState, PromotionCheckReportEmits, PromotionCheckReportProps } from '~/types/promotion-check'
 
@@ -67,8 +66,6 @@ function correctPrices(prices: PromotionCheckClaimFormState) {
 
 <template>
   <div class="space-y-4 transition-opacity ease-smooth" :class="loading && 'opacity-60'">
-    <PromotionCheckVerdict :report="report" />
-
     <BaseAlert
       v-if="report.needsReview"
       :icon="IconTriangleAlert"

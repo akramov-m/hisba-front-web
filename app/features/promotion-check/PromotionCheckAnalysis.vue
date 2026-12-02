@@ -5,14 +5,15 @@ import type { PromotionCheckAnalysisProps } from '~/types/promotion-check'
 const props = defineProps<PromotionCheckAnalysisProps>()
 
 const { t } = useI18n()
-const { formatMoney, formatDecimalPercent, formatInstantDate } = useNumberFormat()
+const { formatMoney, formatDecimalPercent } = useNumberFormat()
+const { formatDate, formatDateRange } = useDate()
 
 function orEmpty(value: string | null): string {
   return value ?? PROMOTION_CHECK_EMPTY_VALUE
 }
 
 const promotionStartHint = computed(() => {
-  const date = formatInstantDate(props.analysis.promotionStart)
+  const date = formatDate(props.analysis.promotionStart)
   if (!date) {
     return t('promotionCheck.analysis.promotionStartUnknown')
   }
@@ -22,12 +23,11 @@ const promotionStartHint = computed(() => {
 })
 
 const referenceHint = computed(() => {
-  const start = formatInstantDate(props.analysis.windowStart)
-  const end = formatInstantDate(props.analysis.windowEnd)
-  if (!props.analysis.referencePrice || !start || !end) {
+  const range = formatDateRange(props.analysis.windowStart, props.analysis.windowEnd)
+  if (!props.analysis.referencePrice || !range) {
     return t('promotionCheck.analysis.referenceMissing')
   }
-  return t('promotionCheck.analysis.referenceWindow', { start, end })
+  return t('promotionCheck.analysis.referenceWindow', { range })
 })
 
 const realDiscountLower = computed(() => {

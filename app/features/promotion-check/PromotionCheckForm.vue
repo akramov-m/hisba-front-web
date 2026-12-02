@@ -2,6 +2,7 @@
 import IconImageUp from '~/components/icons/IconImageUp.vue'
 import IconLink from '~/components/icons/IconLink.vue'
 import IconScanLine from '~/components/icons/IconScanLine.vue'
+import { BYTES_PER_MEGABYTE } from '~/constants/common/upload'
 import type { PromotionCheckFormEmits, PromotionCheckFormProps, PromotionCheckLinkForm } from '~/types/promotion-check'
 import { createLinkSchema } from '~/validate/promotion-check'
 
@@ -15,7 +16,7 @@ const linkState = reactive<PromotionCheckLinkForm>({ text: '' })
 const linkSchema = computed(() => createLinkSchema(t))
 
 const acceptAttribute = computed(() => props.accept.join(','))
-const maxBytes = computed(() => props.maxUploadMb * 1024 * 1024)
+const maxBytes = computed(() => props.maxUploadMb * BYTES_PER_MEGABYTE)
 
 const imageError = computed(() => {
   if (!image.value) {
@@ -31,6 +32,12 @@ const imageError = computed(() => {
 })
 
 const canSubmitPhoto = computed(() => Boolean(image.value) && !imageError.value)
+const submitLabel = computed(() => (props.loading ? t('promotionCheck.form.checking') : t('promotionCheck.form.submit')))
+
+const title = computed(() => (props.mode === 'photo' ? t('promotionCheck.form.photoTitle') : t('promotionCheck.form.linkTitle')))
+const description = computed(() => (props.mode === 'photo'
+  ? t('promotionCheck.form.imageHint', { size: props.maxUploadMb })
+  : t('promotionCheck.form.linkHint')))
 
 function submitPhoto() {
   if (image.value && canSubmitPhoto.value) {
@@ -44,25 +51,22 @@ function submitLink(data: PromotionCheckLinkForm) {
 </script>
 
 <template>
-  <BasePanel>
-    <div v-if="mode === 'photo'" class="space-y-4">
+  <BasePanel :title="title" :description="description">
+    <div v-if="mode === 'photo'" class="flex h-full flex-col gap-4">
       <BaseFileUpload
         v-model="image"
         :accept="acceptAttribute"
         :label="t('promotionCheck.form.imageLabel')"
-        :description="t('promotionCheck.form.imageHint', { size: maxUploadMb })"
+        :description="t('promotionCheck.form.imageDrop')"
         :icon="IconImageUp"
         :disabled="loading"
       />
-      <p v-if="imageError" class="text-caption text-error">
-        {{ imageError }}
-      </p>
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-caption text-muted">
-          {{ t('promotionCheck.form.photoNote') }}
+      <div class="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-caption" :class="imageError ? 'text-error' : 'text-muted'">
+          {{ imageError ?? t('promotionCheck.form.photoNote') }}
         </p>
         <BaseButton
-          :label="loading ? t('promotionCheck.form.checking') : t('promotionCheck.form.submit')"
+          :label="submitLabel"
           :icon="IconScanLine"
           :loading="loading"
           :disabled="!canSubmitPhoto"
@@ -72,7 +76,7 @@ function submitLink(data: PromotionCheckLinkForm) {
       </div>
     </div>
 
-    <BaseForm v-else :schema="linkSchema" :state="linkState" :disabled="loading" class="space-y-4" @submit="submitLink">
+    <BaseForm v-else :schema="linkSchema" :state="linkState" :disabled="loading" class="flex h-full flex-col gap-4" @submit="submitLink">
       <BaseInput
         v-model="linkState.text"
         name="text"
@@ -82,16 +86,18 @@ function submitLink(data: PromotionCheckLinkForm) {
         :icon="IconLink"
         :label="t('promotionCheck.form.linkLabel')"
         :placeholder="t('promotionCheck.form.linkPlaceholder')"
-        :help="t('promotionCheck.form.linkHint')"
         required
       />
-      <div class="flex justify-end">
+      <div class="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-caption text-muted">
+          {{ t('promotionCheck.form.linkNote') }}
+        </p>
         <BaseButton
           type="submit"
-          :label="loading ? t('promotionCheck.form.checking') : t('promotionCheck.form.submit')"
+          :label="submitLabel"
           :icon="IconScanLine"
           :loading="loading"
-          class="w-full justify-center sm:w-auto"
+          class="justify-center sm:shrink-0"
         />
       </div>
     </BaseForm>

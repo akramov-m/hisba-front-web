@@ -22,6 +22,8 @@ withDefaults(defineProps<BaseButtonProps>(), {
     :disabled="disabled"
     :block="block"
     :aria-label="ariaLabel"
+    :to="to"
+    :target="target"
   >
     <slot />
   </UButton>

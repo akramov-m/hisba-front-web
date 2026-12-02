@@ -50,3 +50,30 @@ export interface SiteDashboard {
   brands: SiteCountWithAdded | null
   promotions: SitePromotionDay[] | null
 }
+
+export interface SitesOverviewPriceChanges {
+  total: number | null
+  up: number | null
+  down: number | null
+  from: string | null
+  to: string | null
+}
+
+export interface SitePromotionRank {
+  rank: number
+  siteId: string
+  name: string | null
+  logoUrl: string | null
+  onSaleProducts: number | null
+  pricedProducts: number | null
+  sharePercent: number | null
+  averageDiscountPercent: number | null
+}
+
+export interface SitesOverview {
+  products: number | null
+  sites: number | null
+  brands: number | null
+  priceChanges: SitesOverviewPriceChanges | null
+  promotionRanking: SitePromotionRank[] | null
+}

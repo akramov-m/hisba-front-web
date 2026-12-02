@@ -1,17 +1,18 @@
 {
   "errors": {
-    "network": "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."
+    "network": "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "forbidden": "Bu bo'limga kirish huquqingiz yo'q"
   },
   "menu": {
     "groupRadar": "Radar",
-    "groupAnalysis": "Tahlil",
     "dashboard": "Dashboard",
     "promotions": "Aksiyalar",
     "promotionCheck": "Aksiya tekshiruvi",
     "competitors": "Raqobatchilar",
-    "priceHistory": "Narx tarixi",
-    "brands": "Brendlar",
-    "marketplaces": "Marketplace'lar"
+    "marketplaces": "Marketplace'lar",
+    "groupControl": "Nazorat",
+    "fakeDiscounts": "Soxta chegirmalar",
+    "employees": "Xodimlar"
   },
   "sidebar": {
     "navigation": "Navigatsiya",
@@ -38,6 +39,7 @@
   "dashboard": {
     "title": "Dashboard",
     "description": "Marketplace'lardagi mahsulotlar, narxlar va o'zgarishlar bo'yicha umumiy ko'rinish",
+    "loadError": "Dashboard ma'lumotlarini yuklab bo'lmadi",
     "stats": {
       "products": "Kuzatilayotgan mahsulotlar",
       "productsHint": "Barcha marketplace'lar bo'yicha",
@@ -46,7 +48,20 @@
       "brands": "Brendlar",
       "brandsHint": "Aniqlangan brendlar",
       "priceChanges": "Narx o'zgarishlari",
-      "priceChangesHint": "So'nggi 24 soat"
+      "priceChangesHint": "So'nggi 24 soat",
+      "priceUp": "Narxi oshgan",
+      "priceDown": "Narxi tushgan"
+    },
+    "ranking": {
+      "title": "Top aksiyachilar",
+      "description": "Aksiyadagi mahsulotlar ulushi bo'yicha marketplace'lar reytingi",
+      "rank": "#",
+      "marketplace": "Marketplace",
+      "share": "Aksiyadagi mahsulotlar ulushi",
+      "discount": "O'rtacha chegirma",
+      "discountShort": "chegirma",
+      "products": "{onSale} / {priced} mahsulot",
+      "empty": "Aksiyalar haqida ma'lumot hali kelmagan"
     },
     "panels": {
       "priceTrend": "Narx dinamikasi",
@@ -69,19 +84,53 @@
   },
   "promotions": {
     "title": "Aksiyalar",
-    "description": "Marketplace'lardagi faol aksiyalar va chegirmalar"
+    "description": "Marketplace'lardagi faol aksiyalar va chegirmalar",
+    "count": "{count} ta aksiya",
+    "range": "{first}–{last} / {total}",
+    "searchPlaceholder": "Mahsulot nomi bo'yicha qidirish",
+    "filters": {
+      "site": "Marketplace",
+      "allSites": "Barcha marketplace'lar",
+      "discount": "Chegirma",
+      "sort": "Saralash"
+    },
+    "sort": {
+      "discount": "Eng katta chegirma",
+      "newest": "Eng yangilari",
+      "priceAsc": "Arzonroq avval",
+      "priceDesc": "Qimmatroq avval"
+    },
+    "discount": {
+      "all": "Har qanday chegirma",
+      "from10": "10% dan",
+      "from30": "30% dan",
+      "from50": "50% dan"
+    },
+    "columns": {
+      "product": "Mahsulot",
+      "site": "Marketplace",
+      "price": "Narx",
+      "discount": "Chegirma",
+      "actions": "Amallar"
+    },
+    "availability": {
+      "outOfStock": "Mavjud emas",
+      "preOrder": "Buyurtmaga"
+    },
+    "since": "{date} dan",
+    "unnamed": "Nomsiz mahsulot",
+    "openOnSite": "{name} — saytda ochish",
+    "loadError": "Aksiyalarni yuklab bo'lmadi",
+    "empty": "Hozircha aksiyalar yo'q",
+    "emptyHint": "Marketplace'larda chegirmalar paydo bo'lsa, shu yerda ko'rinadi",
+    "noResults": "Hech narsa topilmadi",
+    "noResultsHint": "Qidiruv yoki filtrlarni o'zgartirib ko'ring",
+    "aiDetails": "AI batafsil",
+    "aiDetailsFor": "{name} haqida AI tushuntirishi"
   },
   "competitors": {
     "title": "Raqobatchilar",
     "description": "Raqobatchi sotuvchilar va ularning narxlari"
-  },
-  "priceHistory": {
-    "title": "Narx tarixi",
-    "description": "Mahsulot narxlarining vaqt bo'yicha o'zgarishi"
-  },
-  "brands": {
-    "title": "Brendlar",
-    "description": "Kuzatilayotgan brendlar va ularning mahsulotlari"
   },
   "marketplaces": {
     "title": "Marketplace'lar",
@@ -132,7 +181,10 @@
     "required": "Maydonni to'ldiring",
     "tooLong": "Matn juda uzun",
     "positiveNumber": "Musbat son kiriting",
-    "percent": "Foiz 100 dan kichik bo'lishi kerak"
+    "percent": "Foiz 100 dan kichik bo'lishi kerak",
+    "email": "To'g'ri email manzil kiriting",
+    "passwordLength": "Parol 8–72 belgidan iborat bo'lishi kerak",
+    "code": "6 xonali kodni kiriting"
   },
   "promotionCheck": {
     "title": "Aksiya tekshiruvi",
@@ -152,7 +204,11 @@
       "linkPlaceholder": "https://idea.uz/product/...",
       "linkHint": "Kuzatilayotgan marketplace'dagi mahsulot havolasi yoki skanerlangan QR matni",
       "submit": "Tekshirish",
-      "checking": "Tekshirilmoqda…"
+      "checking": "Tekshirilmoqda…",
+      "photoTitle": "Narx yorlig'i rasmi",
+      "linkTitle": "Mahsulot havolasi",
+      "imageDrop": "Rasmni shu yerga tashlang yoki tanlash uchun bosing",
+      "linkNote": "Havola bo'yicha tekshiruv AI'siz, darhol bajariladi"
     },
     "empty": {
       "title": "Hali tekshiruv yo'q",
@@ -204,7 +260,7 @@
       "shownOldPrice": "Ko'rsatilgan oldingi narx",
       "shownOldPriceHint": "Do'kon ko'rsatgan \"oldin\" narxi",
       "referencePrice": "30 kunlik eng past narx",
-      "referenceWindow": "{start} – {end} oralig'ida",
+      "referenceWindow": "{range} oralig'ida",
       "referenceMissing": "Aksiyadan oldin narx tarixi yo'q",
       "advertisedDiscount": "E'lon qilingan chegirma",
       "advertisedDiscountHint": "Ko'rsatilgan narxlar bo'yicha",
@@ -254,6 +310,307 @@
       "unsupportedCode": "Havola kuzatilayotgan marketplace'dagi mahsulotga olib bormaydi",
       "extractionFailed": "AI rasmni o'qiy olmadi. Birozdan keyin qayta urinib ko'ring",
       "upstreamFailed": "Narx ma'lumotlari xizmati javob bermadi. Birozdan keyin qayta urinib ko'ring"
+    },
+    "conclusion": {
+      "title": "AI xulosasi",
+      "description": "Tekshiruv natijasi va izohi",
+      "analyzing": "Tahlil qilinmoqda…",
+      "analyzingHint": "AI narxlarni o'qiyapti va narx tarixi bilan solishtiryapti",
+      "claimTitle": "Aniqlangan narxlar"
+    }
+  },
+  "base": {
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish",
+    "changeFile": "Boshqa rasm",
+    "removeFile": "Olib tashlash",
+    "closeConfirmTitle": "Oynani yopasizmi?",
+    "closeConfirmDescription": "Kiritilgan ma'lumotlar saqlanmaydi.",
+    "closeConfirmStay": "Qolish",
+    "closeConfirmLeave": "Yopish"
+  },
+  "roles": {
+    "citizen": "Fuqaro",
+    "employee": "Xodim",
+    "admin": "Super admin"
+  },
+  "auth": {
+    "signIn": "Kirish",
+    "logout": "Chiqish",
+    "email": "Email",
+    "emailPlaceholder": "siz{'@'}gmail.com",
+    "password": "Parol",
+    "fullName": "To'liq ism",
+    "fullNamePlaceholder": "Ism Familiya",
+    "continueAsGuest": "Ro'yxatdan o'tmasdan davom etish",
+    "accountMenu": "Hisob menyusi: {name}"
+  },
+  "login": {
+    "title": "Hisbaga kirish",
+    "description": "Email va parolingiz bilan kiring",
+    "submit": "Kirish",
+    "noAccount": "Akkauntingiz yo'qmi?",
+    "toRegister": "Ro'yxatdan o'ting",
+    "errors": {
+      "invalidCredentials": "Email yoki parol noto'g'ri"
+    }
+  },
+  "register": {
+    "title": "Ro'yxatdan o'tish",
+    "description": "Akkaunt yarating: emailingizga tasdiqlash kodi yuboramiz",
+    "emailHint": "Hozircha faqat Gmail manzillari qabul qilinadi",
+    "passwordHint": "{min}–{max} belgi",
+    "submit": "Kod yuborish",
+    "hasAccount": "Akkauntingiz bormi?",
+    "toLogin": "Kirish",
+    "verifyTitle": "Emailni tasdiqlang",
+    "verifyDescription": "Emailingizga kelgan 6 xonali kodni kiriting",
+    "codeSent": "Tasdiqlash kodi yuborildi:",
+    "codeExpires": "Kod {time} gacha amal qiladi",
+    "code": "Tasdiqlash kodi",
+    "verify": "Tasdiqlash",
+    "resend": "Kodni qayta yuborish",
+    "resendIn": "Qayta yuborish: {time}",
+    "changeEmail": "Emailni o'zgartirish",
+    "errors": {
+      "invalid": "Ma'lumotlar noto'g'ri. Gmail manzilidan foydalaning va parol 8–72 belgi bo'lsin",
+      "emailTaken": "Bu email bilan allaqachon ro'yxatdan o'tilgan",
+      "tooSoon": "Kod yaqinda yuborilgan. Birozdan keyin qayta urinib ko'ring",
+      "mailFailed": "Emailga kod yuborib bo'lmadi. Keyinroq urinib ko'ring",
+      "invalidCode": "Kod noto'g'ri yoki muddati o'tgan. Urinishlar ko'p bo'lsa, yangi kod so'rang",
+      "noPending": "Ro'yxatdan o'tish so'rovi topilmadi. Qaytadan boshlang"
+    }
+  },
+  "date": {
+    "dayMonth": "{day}-{month}",
+    "dayMonthYear": "{day}-{month}, {year}",
+    "withTime": "{date}, {time}",
+    "withWeekday": "{weekday}, {date}",
+    "range": "{from} – {to}",
+    "months": {
+      "january": "yanvar",
+      "february": "fevral",
+      "march": "mart",
+      "april": "aprel",
+      "may": "may",
+      "june": "iyun",
+      "july": "iyul",
+      "august": "avgust",
+      "september": "sentabr",
+      "october": "oktabr",
+      "november": "noyabr",
+      "december": "dekabr"
+    },
+    "monthsShort": {
+      "january": "yan",
+      "february": "fev",
+      "march": "mar",
+      "april": "apr",
+      "may": "may",
+      "june": "iyn",
+      "july": "iyl",
+      "august": "avg",
+      "september": "sen",
+      "october": "okt",
+      "november": "noy",
+      "december": "dek"
+    },
+    "weekdays": {
+      "sunday": "Yakshanba",
+      "monday": "Dushanba",
+      "tuesday": "Seshanba",
+      "wednesday": "Chorshanba",
+      "thursday": "Payshanba",
+      "friday": "Juma",
+      "saturday": "Shanba"
+    }
+  },
+  "aiChat": {
+    "title": "Hisba AI",
+    "subtitle": "Aksiyalar bo'yicha yordamchi",
+    "open": "AI yordamchini ochish",
+    "close": "Chatni yopish",
+    "reset": "Yangi suhbat",
+    "send": "Yuborish",
+    "retry": "Qayta urinish",
+    "thinking": "AI javob yozmoqda",
+    "placeholder": "Shu aksiya haqida savol bering…",
+    "placeholderNoPromotion": "Avval aksiyani tanlang",
+    "welcomeTitle": "Salom! Men Hisba AI.",
+    "welcomeText": "Aksiyalar ro'yxatida \"AI batafsil\" tugmasini bosing: tanlangan aksiya haqiqiymi, aksiyadan oldin narx qancha bo'lgani va chegirma qanchalik foydali ekanini tushuntirib beraman.",
+    "openPromotions": "Aksiyalarga o'tish",
+    "templateAnswer": "AI hozir band, javob tayyor shablon bo'yicha tuzildi",
+    "suggestions": {
+      "isReal": "Bu chegirma rostmi?",
+      "priceBefore": "Aksiyadan oldin narx qancha edi?",
+      "worthBuying": "Hozir sotib olishga arziydimi?"
+    },
+    "errors": {
+      "notFound": "Bu aksiya AI xizmatida topilmadi. U tugagan bo'lishi mumkin.",
+      "invalid": "Savolni o'qib bo'lmadi. Qisqaroq yozib ko'ring.",
+      "upstream": "Narx ma'lumotlari xizmati javob bermadi. Birozdan keyin qayta urinib ko'ring.",
+      "unavailable": "AI xizmatiga ulanib bo'lmadi. Birozdan keyin qayta urinib ko'ring."
+    },
+    "details": {
+      "title": "Aksiya haqida",
+      "rulesTitle": "Tekshiruv natijalari",
+      "conclusionTitle": "AI xulosasi",
+      "intro": "{site} saytida «{product}» {date}dan beri aksiyada sotilmoqda.",
+      "introNoSite": "«{product}» {date}dan beri aksiyada sotilmoqda.",
+      "start": "Aksiya boshlanganda mahsulot {price} turgan, do'kon esa oldingi narxni {oldPrice} deb ko'rsatgan. Shu narxlarga ko'ra e'lon qilingan chegirma {percent}.",
+      "startNoOld": "Aksiya boshlanganda mahsulot {price} turgan. Do'kon oldingi narxni ko'rsatmagan.",
+      "current": "Oxirgi kuzatuvda ({date}) narx {price} bo'lgan.",
+      "currentWithOld": "Oxirgi kuzatuvda ({date}) narx {price} bo'lgan, saytda oldingi narx sifatida {oldPrice} ko'rsatilmoqda.",
+      "window30": "Aksiyadan oldingi 30 kunda ({range}) narx {min}dan {max}gacha o'zgargan, o'rtacha narx {average} bo'lgan. Bu davrda narx {observations} marta kuzatilgan, shundan {inStock} tasida mahsulot sotuvda bo'lgan.",
+      "window30Empty": "Aksiyadan oldingi 30 kunda bu mahsulot narxi bo'yicha yetarli kuzatuv yo'q.",
+      "window120": "Uzoqroq davrda, aksiyadan oldingi 120 kunda, eng past narx {min}, eng yuqori narx {max} bo'lgan.",
+      "rule": "Qoidaga ko'ra oldingi narx sifatida aksiyadan oldingi 30 kundagi eng past narx, ya'ni {reference} ko'rsatilishi kerak. Shu narxga nisbatan xaridor haqiqatda {real} tejaydi."
+    }
+  },
+  "common": {
+    "cancel": "Bekor qilish"
+  },
+  "fakeDiscounts": {
+    "title": "Soxta chegirmalar",
+    "description": "Narxni oldin ko'tarib yoki eski narxni oshirib ko'rsatilgan aksiyalar",
+    "count": "{count} ta holat",
+    "range": "{first}–{last} / {total}",
+    "unnamed": "Nomsiz mahsulot",
+    "openOnSite": "Saytda ochish",
+    "realShort": "haqiqiy: {value}",
+    "loadError": "Holatlarni yuklab bo'lmadi",
+    "empty": "Hozircha soxta chegirma aniqlanmagan",
+    "emptyHint": "Tizim aksiyalarni har kuni tekshiradi, topilgan holatlar shu yerda ko'rinadi",
+    "noResults": "Hech narsa topilmadi",
+    "noResultsHint": "Filtrlarni o'zgartirib ko'ring",
+    "detailTitle": "Soxta chegirma holati",
+    "detailDescription": "Dalillar va tekshiruv natijasi",
+    "detailLoadError": "Holatni yuklab bo'lmadi",
+    "status": {
+      "new": "Yangi",
+      "reviewed": "Ko'rib chiqilgan",
+      "all": "Hammasi"
+    },
+    "filters": {
+      "status": "Holat",
+      "site": "Marketplace",
+      "allSites": "Barcha marketplace'lar",
+      "type": "Turi",
+      "allTypes": "Barcha turlar"
+    },
+    "types": {
+      "priceRaised": "Narx oldin ko'tarilgan",
+      "inflatedOldPrice": "Eski narx oshirilgan"
+    },
+    "columns": {
+      "product": "Mahsulot",
+      "site": "Marketplace",
+      "price": "Aksiya narxi",
+      "discount": "Chegirma",
+      "status": "Holat"
+    },
+    "errors": {
+      "notFound": "Holat topilmadi",
+      "alreadyReviewed": "Bu holat allaqachon ko'rib chiqilgan"
+    },
+    "details": {
+      "promotionPrice": "Aksiya narxi",
+      "claimedDiscount": "E'lon qilingan chegirma",
+      "claimedHint": "Sotuvchi ko'rsatgan",
+      "realDiscount": "Haqiqiy chegirma",
+      "realHint": "30 kundagi eng past narxga nisbatan",
+      "priceRange": "Aksiyadan oldingi narx",
+      "priceRangeHint": "30 kun ichidagi eng past va eng yuqori",
+      "range": "{min} – {max}",
+      "findingsTitle": "Nima aniqlandi",
+      "timelineTitle": "Kuzatuv",
+      "promotionStartedAt": "Aksiya boshlangan",
+      "firstPromotionStartedAt": "Birinchi aksiya boshlangan",
+      "detectedAt": "Birinchi aniqlangan",
+      "lastDetectedAt": "Oxirgi aniqlangan",
+      "detectionsCount": "Aniqlangan",
+      "times": "{count} marta",
+      "observations": "30 kunlik kuzatuvlar",
+      "observationsValue": "{count} ta narx"
+    },
+    "findings": {
+      "priceRaised": "Aksiyadan oldin, {date} narx {from}dan {to}gacha ko'tarilgan (+{percent}). Keyin {price} «chegirma» sifatida ko'rsatilgan — bu ko'tarilishdan oldingi narx darajasi.",
+      "priceRaisedNoDate": "Aksiyadan oldin narx {from}dan {to}gacha ko'tarilgan (+{percent}). Keyin {price} «chegirma» sifatida ko'rsatilgan — bu ko'tarilishdan oldingi narx darajasi.",
+      "inflatedOldPrice": "Ko'rsatilgan eski narx {oldPrice} 30 kun ichidagi eng yuqori narxdan ({highest}) {percent} baland. Mahsulot bu narxda sotilmagan."
+    },
+    "review": {
+      "title": "Ko'rib chiqish",
+      "reviewedBy": "{name} ko'rib chiqdi · {date}",
+      "noNote": "Izoh qoldirilmagan",
+      "noteLabel": "Izoh",
+      "notePlaceholder": "Masalan: sotuvchiga ogohlantirish xati yuborildi",
+      "noteHelp": "Ixtiyoriy. Sotuvchi ogohlantirilgandan keyin belgilang.",
+      "submit": "Ko'rib chiqildi",
+      "success": "Holat ko'rib chiqilgan deb belgilandi"
+    },
+    "warning": {
+      "send": "Xabar yuborish",
+      "success": "Ogohlantirish yuborildi",
+      "successHint": "Yuborilgan vaqt: {time}",
+      "unavailable": "Ogohlantirishni yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring.",
+      "confirmTitle": "Ogohlantirish yuborilsinmi?",
+      "confirmText": "Sotuvchiga shu holat bo'yicha barcha dalillar bilan ogohlantirish yuboriladi. Yuborilgan xabarni qaytarib bo'lmaydi.",
+      "confirmSubmit": "Yuborish",
+      "sent": "Yuborildi"
+    }
+  },
+  "employees": {
+    "title": "Xodimlar",
+    "description": "Raqobat qo'mitasi xodimlarining hisoblari",
+    "count": "{count} ta xodim",
+    "range": "{first}–{last} / {total}",
+    "add": "Xodim qo'shish",
+    "searchPlaceholder": "Ism yoki email bo'yicha qidirish",
+    "filters": {
+      "status": "Holat"
+    },
+    "status": {
+      "all": "Barcha xodimlar",
+      "active": "Faol",
+      "inactive": "Nofaol"
+    },
+    "columns": {
+      "employee": "Xodim",
+      "email": "Email",
+      "status": "Holat",
+      "createdAt": "Qo'shilgan",
+      "actions": "Amallar"
+    },
+    "loadError": "Xodimlarni yuklab bo'lmadi",
+    "empty": "Hozircha xodimlar yo'q",
+    "emptyHint": "Birinchi xodimni qo'shing — u soxta chegirmalar bo'limini ko'ra oladi",
+    "noResults": "Hech kim topilmadi",
+    "noResultsHint": "Qidiruv yoki filtrni o'zgartirib ko'ring",
+    "edit": "Tahrirlash",
+    "actionsFor": "{name} — amallar",
+    "deactivate": "Faolsizlantirish",
+    "deactivateTitle": "Xodimni faolsizlantirish",
+    "deactivateText": "{name} ({email}) tizimga kira olmaydi, barcha seanslari yopiladi. Hisob tarix uchun saqlanadi va keyin qayta faollashtirilishi mumkin.",
+    "deactivateConfirm": "Faolsizlantirish",
+    "created": "Xodim qo'shildi",
+    "updated": "O'zgarishlar saqlandi",
+    "deactivated": "Xodim faolsizlantirildi",
+    "errors": {
+      "invalid": "Ma'lumotlar noto'g'ri. Maydonlarni tekshiring.",
+      "notFound": "Xodim topilmadi",
+      "emailTaken": "Bu email bilan hisob allaqachon bor"
+    },
+    "form": {
+      "createTitle": "Yangi xodim",
+      "createDescription": "Xodim shu email va parol bilan tizimga kiradi",
+      "editTitle": "Xodimni tahrirlash",
+      "emailPlaceholder": "xodim{'@'}example.com",
+      "newPassword": "Yangi parol",
+      "newPasswordHint": "O'zgartirmaslik uchun bo'sh qoldiring. {min}–{max} belgi; o'zgarsa, xodimning seanslari yopiladi.",
+      "enabled": "Faol",
+      "enabledHint": "O'chirilsa, xodim tizimga kira olmaydi",
+      "save": "Saqlash",
+      "create": "Qo'shish"
     }
   }
 }

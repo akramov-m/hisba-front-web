@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { AxiosError } from 'axios'
-import IconCircleX from '~/components/icons/IconCircleX.vue'
-import IconScanLine from '~/components/icons/IconScanLine.vue'
 import {
   PROMOTION_CHECK_DEFAULT_ACCEPT,
   PROMOTION_CHECK_DEFAULT_MAX_UPLOAD_MB,
@@ -9,6 +7,7 @@ import {
   PROMOTION_CHECK_ERRORS,
   PROMOTION_CHECK_MODES,
 } from '~/constants/promotion-check'
+import PromotionCheckConclusion from '~/features/promotion-check/PromotionCheckConclusion.vue'
 import PromotionCheckForm from '~/features/promotion-check/PromotionCheckForm.vue'
 import PromotionCheckReport from '~/features/promotion-check/PromotionCheckReport.vue'
 import { useCheckQuery } from '~/rest/query/check/check.query'
@@ -92,43 +91,31 @@ useHead({ title: () => t('promotionCheck.title') })
 
     <div class="space-y-4">
       <BaseTabs v-model="mode" :items="modeItems" :label="t('promotionCheck.modes.label')" />
-      <PromotionCheckForm
-        :mode="mode"
-        :loading="formLoading"
-        :accept="accept"
-        :max-upload-mb="maxUploadMb"
-        @photo="checkPhoto"
-        @link="checkLink"
-      />
-    </div>
-
-    <BaseAlert
-      v-if="errorMessage"
-      :icon="IconCircleX"
-      color="error"
-      :title="t('promotionCheck.errors.title')"
-      :description="errorMessage"
-    />
-
-    <div v-if="formLoading && !report" class="space-y-4">
-      <BaseSkeleton class="h-36 w-full" />
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
-        <BaseSkeleton v-for="index in 5" :key="index" class="h-32" />
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <PromotionCheckForm
+          class="h-full lg:min-h-128"
+          :mode="mode"
+          :loading="formLoading"
+          :accept="accept"
+          :max-upload-mb="maxUploadMb"
+          @photo="checkPhoto"
+          @link="checkLink"
+        />
+        <PromotionCheckConclusion
+          class="h-full lg:min-h-128"
+          :report="report"
+          :analyzing="formLoading"
+          :refreshing="reportLoading"
+          :error-message="errorMessage"
+        />
       </div>
     </div>
 
     <PromotionCheckReport
-      v-else-if="report"
+      v-if="report && !formLoading"
       :report="report"
-      :loading="reportLoading || formLoading"
+      :loading="reportLoading"
       @manual="checkManual"
-    />
-
-    <BaseEmptyState
-      v-else-if="!errorMessage"
-      :icon="IconScanLine"
-      :title="t('promotionCheck.empty.title')"
-      :description="t('promotionCheck.empty.description')"
     />
   </div>
 </template>

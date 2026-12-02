@@ -2,10 +2,18 @@
 import IconMenu from '~/components/icons/IconMenu.vue'
 import IconPanelLeftClose from '~/components/icons/IconPanelLeftClose.vue'
 import IconPanelLeftOpen from '~/components/icons/IconPanelLeftOpen.vue'
+import { AUTH_REDIRECT_QUERY, LOGIN_PATH } from '~/constants/common/auth'
+import type { HeaderEmits } from '~/types/common'
+
+const emit = defineEmits<HeaderEmits>()
 
 const { t } = useI18n()
 const { collapsed, mobileOpen, toggleCollapsed } = useSidebar()
 const { current, currentSection } = useNavigation()
+const { isAuthenticated } = useAuth()
+const route = useRoute()
+
+const authQuery = computed(() => ({ [AUTH_REDIRECT_QUERY]: route.fullPath }))
 </script>
 
 <template>
@@ -51,8 +59,18 @@ const { current, currentSection } = useNavigation()
 
     <div class="flex shrink-0 items-center gap-1">
       <slot name="right" />
-      <CommonLocaleSwitch />
-      <CommonThemeToggle />
+      <CommonUserMenu v-if="isAuthenticated" @logout="emit('logout')" />
+      <template v-else>
+        <CommonLocaleSwitch />
+        <CommonThemeToggle />
+        <div aria-hidden="true" class="mx-1 hidden h-5 border-l border-default sm:block" />
+        <BaseButton
+          :to="{ path: LOGIN_PATH, query: authQuery }"
+          :label="t('auth.signIn')"
+          color="primary"
+          variant="soft"
+        />
+      </template>
     </div>
   </header>
 </template>

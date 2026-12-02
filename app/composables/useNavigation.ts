@@ -10,6 +10,7 @@ export function useNavigation() {
   const { t } = useI18n()
   const route = useRoute()
   const { children: dynamicChildren } = useMenuChildren()
+  const { hasRole } = useRoleAccess()
 
   function isActive(to: string) {
     return route.path === to || route.path.startsWith(`${to}/`)
@@ -35,10 +36,14 @@ export function useNavigation() {
     }
   }
 
-  const groups = computed<NavGroup[]>(() => MENU.map(group => ({
-    label: t(group.labelKey),
-    items: group.items.map<NavItem>(item => (isSection(item) ? toNavSection(item) : toNavLink(item))),
-  })))
+  const groups = computed<NavGroup[]>(() => MENU
+    .map(group => ({
+      label: t(group.labelKey),
+      items: group.items
+        .filter(item => hasRole(item.roles))
+        .map<NavItem>(item => (isSection(item) ? toNavSection(item) : toNavLink(item))),
+    }))
+    .filter(group => group.items.length > 0))
 
   const currentSection = computed<NavSection | undefined>(() => groups.value
     .flatMap(group => group.items)

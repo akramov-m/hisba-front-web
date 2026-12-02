@@ -1,0 +1,3 @@
+export const BYTES_PER_KILOBYTE = 1024
+
+export const BYTES_PER_MEGABYTE = 1024 * 1024
