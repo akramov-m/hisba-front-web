@@ -10,7 +10,7 @@ const uiLocale = computed(() => uiLocales[locale.value as LocaleCode])
 useHead({
   htmlAttrs: { lang: () => locales.value.find(item => item.code === locale.value)?.language ?? locale.value },
   titleTemplate: title => (title ? `${title} · ${BRAND_NAME}` : BRAND_NAME),
-  link: [{ rel: 'icon', type: 'image/png', href: BRAND_FAVICON }],
+  link: [{ rel: 'icon', type: 'image/svg+xml', href: BRAND_FAVICON }],
 })
 </script>
 
